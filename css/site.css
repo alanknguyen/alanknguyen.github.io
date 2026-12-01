@@ -278,6 +278,18 @@ a.plain:hover { color: var(--accent); }
 
 .summary { margin: 0; color: var(--text-2); font-size: var(--fs-small); line-height: 1.6; }
 
+/* Research and books are set tight: title to links read as one block, then one gap before the summary
+   and a larger one between entries */
+:is(#research, #books) .entry { padding: 16px 0; }
+:is(#research, #books) .entry:first-child { padding-top: 4px; }
+:is(#research, #books) .entry-body h3 { margin: 0; line-height: 1.25; }
+:is(#research, #books) .authors { margin: 0; line-height: 1.3; }
+:is(#research, #books) .authors.lectures { font-size: var(--fs-small); line-height: 1.35; }
+:is(#research, #books) .venue { margin: 0; line-height: 1.35; }
+:is(#research, #books) .entry-links { row-gap: 0; margin: 0 0 14px; line-height: 1.35; }
+:is(#research, #books) .summary { color: var(--name); line-height: 1.3; }   /* black; light text in dark mode */
+:is(#research, #books) .tags { margin-top: 8px; }
+
 /* Notes: one row per course */
 
 .courses { list-style: none; margin: 0; padding: 0; }

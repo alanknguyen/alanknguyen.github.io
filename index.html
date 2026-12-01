@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&amp;family=Noto+Serif+TC:wght@500&amp;text=%E9%98%AE%E9%AD%81%E5%85%83%E3%82%B0%E3%82%A8%E3%83%B3%E3%83%BB%E3%82%B3%E3%82%A4&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=81">
+  <link rel="stylesheet" href="css/site.css?v=87">
   <script>
     // Dark unless the visitor chose light; set before first paint so the page does not flash.
     var t = null; try { t = localStorage.getItem('theme'); } catch (e) {} document.documentElement.dataset.theme = t || 'light';
@@ -136,8 +136,8 @@
         </div>
         <div class="entry-body">
           <h3><a href="notes/engineering-fourier-optics/">Engineering Fourier Optics</a></h3>
-          <p class="authors">NK Nguyen.</p>
-          <p class="authors">Based on lectures by <a class="plain" href="https://www.bu.edu/eng/profile/luca-dal-negro/">Luca Dal Negro</a>.</p>
+          <p class="authors">NK Nguyen, Qilin Deng, Suet Ying Chan.</p>
+          <p class="authors lectures">Based on lectures by <a class="plain" href="https://www.bu.edu/eng/profile/luca-dal-negro/">Luca Dal Negro</a>.</p>
 <!-- stats:engineering-fourier-optics -->
           <p class="venue">268 pages · Third draft · Unfinished</p>
 <!-- /stats:engineering-fourier-optics -->
@@ -147,12 +147,15 @@
             <button type="button" data-reveal="ec562-info" aria-controls="ec562-info">More info</button>
           </p>
           <p class="summary">
-            A textbook draft on Fourier optics for engineers: linear systems, the angular spectrum, Fresnel and
-            Fraunhofer diffraction, and numerical propagation, with Python and MATLAB code for every section.
+            A textbook draft on Fourier optics for engineers. Starting from linear systems and the wave equation, it develops the
+            angular spectrum, Fresnel and Fraunhofer diffraction, and scalar diffraction theory. It then covers sampling and
+            numerical propagation with the discrete Fourier transform, gratings, Talbot self-imaging, zone plates, lenses,
+            4f&nbsp;systems and image formation, and connects wave optics to ray optics. It includes derivations, worked
+            examples, and Python and MATLAB code for every section.
           </p>
         </div>
         <div class="entry-extra more-info" id="ec562-info" hidden>
-          <p class="info-summary">Also covers sampling, arrays, gratings, Talbot self-imaging, zone plates and scalar diffraction theory.</p>
+          <p class="info-summary">Also covers antenna arrays, X-ray crystallography, the Poisson spot, diffractive optical elements and Gaussian beams, with an appendix on complex calculus.</p>
 <!-- info:engineering-fourier-optics -->
           <dl class="info-list"><div><dt>Pages</dt><dd>268</dd></div><div><dt>Draft</dt><dd>Third draft</dd></div><div><dt>Main source</dt><dd>BU ENG EC 562, Fourier Optics in Engineering</dd></div><div><dt>Also draws on</dt><dd>BU ENG EC 522, Computational Optical Imaging by Lei Tian</dd></div><div><dt>Primary sources</dt><dd>J. W. Goodman, Introduction to Fourier Optics, 4th ed. (W. H. Freeman, 2017)<br>D. G. Voelz, Computational Fourier Optics: A MATLAB Tutorial (SPIE Press, 2011)</dd></div></dl>
           <p>Part of <i>Engineering Fourier Optics: Theory, Applications and Computation</i>, a draft soon to be submitted to Springer. All text and figures are my own. The draft began as my notes on Luca Dal Negro's EC 562 Fourier Optics in Engineering (Fall 2023) and Lei Tian's EC 522 Computational Optical Imaging (Spring 2024) at Boston University, and has grown well beyond them, with derivations, worked examples, and Python and MATLAB code for each section. Further application chapters, written by senior researchers and PhD students, are in progress and not yet included.</p>

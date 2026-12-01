@@ -14,7 +14,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 NOTES = os.path.join(ROOT, 'notes')
-LIB_V = '4'  # library.css and library.js; the site's css and js versions come from notes_pages.VERSIONS
+LIB_V = '5'  # library.css and library.js; the site's css and js versions come from notes_pages.VERSIONS
 DISCLAIMER = ('These are my own notes from courses and reading, written mainly for my own reference. '
               'They&rsquo;re working drafts, so expect gaps and errors.')
 

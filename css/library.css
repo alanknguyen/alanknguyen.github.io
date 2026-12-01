@@ -9,7 +9,7 @@
 .lib-h1 { margin: 0 0 12px; color: var(--name, var(--text)); font: 400 var(--fs-name)/1.2 var(--font-text); }
 
 
-.lib-collections .summary { margin: 0 0 10px; color: var(--text-2); font-size: var(--fs-small); line-height: 1.55; }
+.lib-collections .summary { margin: 0 0 10px; color: var(--name); font-size: var(--fs-small); line-height: 1.55; }
 .lib-start::after { content: "\00a0\2192"; }
 
 /* under each card, full width: its notes (one list open on the page at a time) and its more info */
