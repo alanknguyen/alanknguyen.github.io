@@ -20,3 +20,5 @@ User-agent: Bytespider
 User-agent: Meta-ExternalAgent
 User-agent: cohere-ai
 Disallow: /notes/
+
+Sitemap: https://alanknguyen.com/sitemap.xml

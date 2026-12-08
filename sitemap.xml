@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- the pages and papers worth finding; the notes stay out (they carry noindex) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://alanknguyen.com/</loc></url>
+  <url><loc>https://alanknguyen.com/files/quantum-fourier-dip.pdf</loc></url>
+  <url><loc>https://alanknguyen.com/files/quantum-fourier-dip-extended.pdf</loc></url>
+  <url><loc>https://alanknguyen.com/files/qsol-cqed.pdf</loc></url>
+  <url><loc>https://alanknguyen.com/files/alanknguyen-cv.pdf</loc></url>
+</urlset>
