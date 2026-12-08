@@ -113,7 +113,7 @@ def card(c):
         <div class="entry-body">
           <h3><a href="#{a(first)}">{e(c['title'])}</a></h3>
           <p class="authors">NK Nguyen, scribe. Lectures by <a class="plain" href="{a(c['lecturer_url'])}">{e(c['lecturer'])}</a>.</p>
-          <p class="venue">{e(c['year'])} · {len(c['notes'])} notes · {c['pages']} pages</p>
+          <p class="venue">{e(c['year'])}<span class="sep"> · </span>{len(c['notes'])} notes<span class="sep"> · </span>{c['pages']} pages</p>
           <p class="summary">{c['summary']}</p>
           <p class="entry-links">
             <a class="lib-start" href="#{a(first)}">Start reading</a>

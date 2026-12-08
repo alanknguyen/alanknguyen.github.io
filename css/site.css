@@ -22,6 +22,8 @@
   --tag-stoch: #0891b2;
   --tag-rl: #ea580c;
   --tag-signal: #db2777;
+  --venue: #e5484d;
+  --venue-sep: #b4b4b4;
   --font-text: Verdana, Geneva, Tahoma, sans-serif;
   --font-mono: "Courier New", Courier, monospace;
   --col: 860px;
@@ -56,6 +58,8 @@
   --tag-stoch: #6db6c6;
   --tag-rl: #d99d72;
   --tag-signal: #d690b2;
+  --venue: #f08a8a;
+  --venue-sep: #4a4a4a;
   color-scheme: dark;
 }
 
@@ -240,7 +244,6 @@ a.plain:hover { color: var(--accent); }
   background: transparent;
   border: 1px solid var(--c);
 }
-:root[data-theme="dark"] .tag { border-color: color-mix(in srgb, var(--c) 50%, transparent); }
 .tag-cqed { --c: var(--tag-cqed); }
 .tag-quantum { --c: var(--tag-quantum); }
 .tag-comp { --c: var(--tag-comp); }
@@ -251,6 +254,7 @@ a.plain:hover { color: var(--accent); }
 .tag-rl { --c: var(--tag-rl); }
 .tag-signal { --c: var(--tag-signal); }
 .tag-fourier { --c: var(--tag-fourier); }
+:root[data-theme="dark"] .tag { border-color: color-mix(in srgb, var(--c) 50%, transparent); }
 .thumb video, .thumb img {
   display: block;
   width: 100%;
@@ -267,6 +271,9 @@ a.plain:hover { color: var(--accent); }
 .authors { margin: 0 0 2px; color: var(--text-2); font-size: var(--fs-body); }
 
 .venue { margin: 0 0 8px; color: var(--muted); font: 400 var(--fs-small)/1.5 var(--font-text); }
+/* a thin vertical rule between the parts; the dot stays in the text for copying and screen readers */
+.venue .sep { display: inline-block; width: 1px; height: 0.9em; margin: 0 9px; overflow: hidden; background: var(--venue-sep); color: transparent; vertical-align: -0.1em; user-select: none; }
+.venue-name { color: var(--venue); font-style: italic; }
 
 .entry-links {
   display: flex;

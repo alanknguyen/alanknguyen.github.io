@@ -23,7 +23,8 @@ FONT = '/System/Library/Fonts/Supplemental/Verdana.ttf'
 MARK = 'alanknguyen.com'
 HERE = os.path.dirname(os.path.abspath(__file__))
 NOTES = os.path.join(HERE, '..', 'notes')
-VERSIONS = {'css_v': '87', 'js_v': '20', 'notes_v': '12'}
+SEP = '<span class="sep"> · </span>'  # the venue line's separator, drawn as a thin rule by site.css
+VERSIONS = {'css_v': '92', 'js_v': '20', 'notes_v': '12'}
 
 
 def watermark(im, alpha=18):
@@ -136,11 +137,11 @@ def write_stats(key, info, count):
     """One small line under the authors: a book's pages, draft and status, or a course's number of notes and pages"""
     if '/' not in key:
         parts = [f'{count} pages'] + [info[k] for k in ('draft', 'status') if info.get(k)]
-        fill_home(key, 'stats', f'          <p class="venue">{html.escape(" · ".join(parts), quote=False)}</p>\n')
+        fill_home(key, 'stats', f'          <p class="venue">{SEP.join(html.escape(x, quote=False) for x in parts)}</p>\n')
         return
     course = key.split('/')[0]
     pages = [json.load(open(f))['count'] for f in sorted(glob.glob(os.path.join(NOTES, course, '*', 'index.json')))]
-    line = f'{len(pages)} scribe notes · {sum(pages)} pages'
+    line = f'{len(pages)} scribe notes{SEP}{sum(pages)} pages'
     fill_home(course, 'stats', f'          <p class="venue">{line}</p>\n')
 
 
