@@ -15,7 +15,9 @@
   --tag-cqed: #d97706;
   --tag-quantum: #9333ea;
   --tag-comp: #16a34a;
-  --tag-fourier: #2563eb;
+  --tag-em: #2563eb;
+  --tag-fa: #0d9488;
+  --tag-osd: #1e40af;
   --tag-control: #e11d48;
   --tag-opt: #4f46e5;
   --tag-dp: #c026d3;
@@ -51,7 +53,9 @@
   --tag-cqed: #d6aa62;
   --tag-quantum: #a99ae0;
   --tag-comp: #72bf8c;
-  --tag-fourier: #7ea6d8;
+  --tag-em: #7ea6d8;
+  --tag-fa: #5ec4b6;
+  --tag-osd: #8098d8;
   --tag-control: #d98593;
   --tag-opt: #9599db;
   --tag-dp: #c690cf;
@@ -239,7 +243,7 @@ a.plain:hover { color: var(--accent); }
 .tag {
   padding: 2px 6px;
   border-radius: 4px;
-  font: 400 0.6875rem/1.4 var(--font-text);   /* 11px */
+  font: 400 0.65625rem/1.4 var(--font-text);   /* 10.5px */
   color: var(--c);
   background: transparent;
   border: 1px solid var(--c);
@@ -253,7 +257,11 @@ a.plain:hover { color: var(--accent); }
 .tag-stoch { --c: var(--tag-stoch); }
 .tag-rl { --c: var(--tag-rl); }
 .tag-signal { --c: var(--tag-signal); }
-.tag-fourier { --c: var(--tag-fourier); }
+.tag-em { --c: var(--tag-em); }
+.tag-fa { --c: var(--tag-fa); }
+.tag-osd { --c: var(--tag-osd); }
+/* light mode: the tag colors toned down a little toward grey */
+:root:not([data-theme="dark"]) .tag { color: color-mix(in srgb, var(--c) 75%, #707070); border-color: color-mix(in srgb, var(--c) 55%, #c8c8c8); }
 :root[data-theme="dark"] .tag { border-color: color-mix(in srgb, var(--c) 50%, transparent); }
 .thumb video, .thumb img {
   display: block;
@@ -414,6 +422,11 @@ a.plain:hover { color: var(--accent); }
 .entry-links button:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
 .entry-links button::after { content: "▾"; display: inline-block; margin-left: 3px; font-size: 0.95em; line-height: 1; transition: transform 0.15s ease; }
 .entry-links button[aria-expanded="true"]::after { transform: rotate(180deg); }
+/* Research: a thin rule between the links. The rule sits just left of each link, in the padding between
+   neighbours; the list is pulled left by half a gap and clipped, so a link that starts a line shows none */
+#research .entry-links { column-gap: 0; margin-left: -8px; overflow: hidden; }
+#research .entry-links > * { position: relative; padding: 0 8px; }
+#research .entry-links > *::before { content: ""; position: absolute; left: -1px; top: 0.22em; bottom: 0.22em; width: 1px; background: var(--venue-sep); }
 
 .entry-extra { grid-column: 1 / -1; margin: 6px 0 0; }
 .more-info {
