@@ -117,6 +117,66 @@
   url    = {https://www.researchgate.net/publication/404323301_Quantum_States_of_Light_in_Cavity_QED_A_Computational_Study_of_Wigner_Function_Dynamics_and_Atom-Field_Entanglement_in_the_Jaynes-Cummings_Model}
 }</pre>
       </li>
+
+      <li class="entry">
+        <div class="thumb-col">
+          <a class="thumb wide" href="files/quantum-fourier-dip.pdf?v=3" tabindex="-1" aria-hidden="true">
+            <img src="img/thumbs/qdip-circuit.webp?v=3" data-gif="img/thumbs/qdip-denoise.gif?v=1" alt="The four-qubit data re-uploading circuit: trainable rotations and entangling gates around the R_Z(x) and R_Z(y) encoding, repeated L times, then a Z measurement on each qubit; on hover, four photos shown noisy, then denoised with the standard recipe and with the hardware code" width="1200" height="600">
+          </a>
+          <ul class="tags" aria-label="Categories">
+            <li class="tag tag-quantum">Quantum Machine Learning</li>
+            <li class="tag tag-comp">Computational Imaging</li>
+            <li class="tag tag-signal">Signal Processing</li>
+          </ul>
+        </div>
+        <div class="entry-body">
+          <h3><a href="files/quantum-fourier-dip.pdf?v=3">Quantum Fourier Inputs for Deep Image Prior: Spectrum-Matched Controls and a Hardware Test</a></h3>
+          <p class="authors">NK Nguyen.</p>
+          <p class="venue">QC+AI Workshop at AAAI-27 · Accepted · 2026</p>
+          <p class="entry-links">
+            <a href="files/quantum-fourier-dip.pdf?v=3">PDF</a>
+            <a href="files/quantum-fourier-dip-extended.pdf?v=1">Extended version</a>
+            <a href="#" aria-disabled="true">arXiv</a><!-- add the arXiv link here once it is posted -->
+            <button type="button" data-reveal="qdip-figs" aria-controls="qdip-figs">Figures</button>
+            <button type="button" data-reveal="qdip-bib" aria-controls="qdip-bib">BibTeX</button>
+          </p>
+          <p class="summary">
+            Deep image prior denoises an image by fitting an untrained network and stopping before the noise is fitted. This work
+            replaces the network&rsquo;s random input with a band-limited code from a 4-qubit data re-uploading circuit. Without
+            input jitter and output averaging, the code with band limit 2 raises the best quality by
+            1.40&nbsp;&plusmn;&nbsp;0.13&nbsp;dB; classical copies with the same power spectrum match it at the best step. The
+            band limit lets 400 circuits measure a code on an IBM processor; without jitter, it is level with the exact code at
+            its best step.
+          </p>
+        </div>
+        <div class="entry-extra figures" id="qdip-figs" hidden>
+          <figure>
+            <a href="img/qdip/circuit.webp?v=2"><img src="img/qdip/circuit.webp?v=2" alt="The four-qubit data re-uploading circuit, and the steps from measured circuits to the network input" width="2031" height="1040" loading="lazy"></a>
+            <figcaption>(a) The 4-qubit circuit. The block in the dashed frame repeats L times; the dashed gates are used only in the frame-offset test. (b) How the code is used. On hardware it is measured on a coarse grid and interpolated; in simulation it is computed at every pixel.</figcaption>
+          </figure>
+          <figure>
+            <a href="img/qdip/psnr.webp?v=2"><img src="img/qdip/psnr.webp?v=2" alt="Mean PSNR against optimization step for several network inputs, for the network output and the averaged output" width="1891" height="649" loading="lazy"></a>
+            <figcaption>Mean PSNR over 24 simulated runs (circuit code with band limit 2). Low-frequency inputs, quantum or classical, peak later than plain noise. With jitter and averaging on every input, none is established as better at its best step.</figcaption>
+          </figure>
+          <figure>
+            <a href="img/qdip/hardware-code.webp?v=2"><img src="img/qdip/hardware-code.webp?v=2" alt="One channel of the circuit code, exact and measured on hardware, the residual, and a plot of out-of-band energy" width="1850" height="543" loading="lazy"></a>
+            <figcaption>One channel of the code: exact, measured on ibm_kingston, and the residual. Right: energy outside an assumed band limit, relative to the shot-noise prediction. The test does not confirm a band limit of 8, since limits of 5 to 7 give the same result.</figcaption>
+          </figure>
+          <figure>
+            <a href="img/qdip/denoising.webp?v=2"><img src="img/qdip/denoising.webp?v=2" alt="Four photos, each shown clean, noisy, and denoised with the standard recipe and the hardware code at the best and final steps" width="2007" height="1582" loading="lazy"></a>
+            <figcaption>Color denoising with jitter and averaging, one run per image and input. The best step is chosen using the clean image. The standard recipe is ahead at its best step, and the hardware code loses less by step 5,000. The final step comes 3 to 8 times later than the best step for the standard recipe, but 1.2 to 4.1 times later for the hardware code, so the last two columns don&rsquo;t compare like stages.</figcaption>
+          </figure>
+        </div>
+<pre class="entry-extra bibtex" id="qdip-bib" hidden>@misc{nguyen2026qdip,
+  author = {Nguyen, Nguyen Khoi},
+  title  = {Quantum {F}ourier Inputs for Deep Image Prior: Spectrum-Matched
+            Controls and a Hardware Test},
+  year   = {2026},
+  note   = {Accepted at the QC+AI 2027 workshop at AAAI-27. Extended
+            version: https://alanknguyen.com/files/quantum-fourier-dip-extended.pdf},
+  url    = {https://alanknguyen.com/files/quantum-fourier-dip.pdf}
+}</pre>
+      </li>
     </ol>
   </section>
 
