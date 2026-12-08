@@ -475,7 +475,7 @@ a.plain:hover { color: var(--accent); }
 
 /* Dated lists (teaching), after jessezhang.net */
 
-.org { margin: 0 0 2px; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+.org { margin: 0 0 2px; font-weight: 400; }
 .org .cv-note { display: inline-block; text-decoration: none; }
 .dated { list-style: none; margin: 0; padding: 0; }
 .dated li { padding: 1px 0; line-height: 1.55; }
