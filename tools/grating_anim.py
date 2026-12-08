@@ -3,11 +3,16 @@ intensity in the x-z plane by exact angular-spectrum propagation, with the wavel
 
 usage: python3 tools/grating_anim.py img/thumbs/fourier-optics-anim.gif
 Units are output pixels of the 1200 x 630 still; the defaults reproduce fourier-optics-thumbnail.webp.
+Each frame is labelled, in the top right corner, with the wavelength and the first-order angle, taking the
+slit period to be PERIOD_UM (24 px), so the sweep of 6.5 to 10.5 px covers visible light, 406 to 656 nm.
 """
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
+
+PERIOD_PX, PERIOD_UM = 24.0, 1.5
+FONT = ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Unicode.ttf', 13)
 
 STOPS = [(0.00, (13, 32, 56)), (0.30, (24, 62, 100)), (0.52, (32, 86, 120)), (0.70, (52, 128, 104)),
          (0.86, (130, 196, 165)), (0.95, (220, 245, 233)), (1.00, (255, 255, 255))]
@@ -53,8 +58,23 @@ def frame(lam, gamma=0.35):
     return im.crop((0, 15, 1200, 615)).resize((440, 220), Image.LANCZOS)   # the thumbnail's 2:1 box
 
 
+def label(im, lam):
+    """lambda in nm and the first-order angle asin(lambda / period), right-aligned in the top right corner"""
+    nm = lam / PERIOD_PX * PERIOD_UM * 1000
+    theta = np.degrees(np.arcsin(lam / PERIOD_PX))
+    lines = [f'\u03bb = {nm:.0f} nm', f'\u03b8\u2081 = {theta:.1f}\u00b0']
+    d = ImageDraw.Draw(im, 'RGBA')
+    w = max(d.textlength(t, font=FONT) for t in lines)
+    x1, y0 = im.width - 8, 8
+    d.rounded_rectangle((x1 - w - 14, y0, x1, y0 + 40), radius=6, fill=(8, 20, 36, 170))
+    for k, t in enumerate(lines):
+        d.text((x1 - 7, y0 + 5 + 16 * k), t, font=FONT, fill=(236, 246, 240), anchor='ra')
+    return im
+
+
 def main(out, n=48, colors=96):
-    frames = [frame(8.5 + 2.0 * np.sin(2 * np.pi * i / n)) for i in range(n)]
+    lams = [8.5 + 2.0 * np.sin(2 * np.pi * i / n) for i in range(n)]
+    frames = [label(frame(lam), lam) for lam in lams]
     w, h = frames[0].size
     mosaic = Image.new('RGB', (w, h * 8))
     for k, i in enumerate(np.linspace(0, n - 1, 8).astype(int)):
