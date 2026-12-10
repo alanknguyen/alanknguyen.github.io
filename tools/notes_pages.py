@@ -24,7 +24,7 @@ MARK = 'alanknguyen.com'
 HERE = os.path.dirname(os.path.abspath(__file__))
 NOTES = os.path.join(HERE, '..', 'notes')
 SEP = '<span class="sep"> · </span>'  # the venue line's separator, drawn as a thin rule by site.css
-VERSIONS = {'css_v': '99', 'js_v': '20', 'notes_v': '12'}
+VERSIONS = {'css_v': '105', 'js_v': '20', 'notes_v': '12'}
 
 
 def watermark(im, alpha=18):
