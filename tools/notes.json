@@ -5,7 +5,7 @@
     "term": "Boston University, Fall 2023",
     "lecturer": "Luca Dal Negro",
     "lecturer_url": "https://www.bu.edu/eng/profile/luca-dal-negro/",
-    "summary": "Lecture notes by NK Nguyen, part of Engineering Fourier Optics: Theory, Applications and Computation (a draft soon to be submitted to Springer). Begun from Luca Dal Negro's EC 562 and Lei Tian's EC 522 at Boston University, and expanded with derivations, figures, and Python and MATLAB code.",
+    "summary": "Lecture notes by NK Nguyen, part of Engineering Fourier Optics: Theory, Applications and Computation (an ongoing project that is also being turned into an interactive e-book). Begun from Luca Dal Negro's EC 562 and Lei Tian's EC 522 at Boston University, and expanded with derivations, figures, and Python and MATLAB code.",
     "sources": [
       "BU ENG EC 562, Fourier Optics in Engineering"
     ],
@@ -14,7 +14,7 @@
     ],
     "draft": "Third draft",
     "book": "Engineering Fourier Optics: Theory, Applications and Computation",
-    "book_status": "a draft soon to be submitted to Springer",
+    "book_status": "an ongoing project that is also being turned into an interactive e-book",
     "about": "All text and figures are my own. The draft began as my notes on Luca Dal Negro's EC 562 Fourier Optics in Engineering (Fall 2023) and Lei Tian's EC 522 Computational Optical Imaging (Spring 2024) at Boston University, and has grown well beyond them, with derivations, worked examples, and Python and MATLAB code for each section. Further application chapters, written by senior researchers and PhD students, are in progress and not yet included.",
     "primary_sources": [
       "J. W. Goodman, Introduction to Fourier Optics, 4th ed. (W. H. Freeman, 2017)",
