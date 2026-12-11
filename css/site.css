@@ -11,8 +11,8 @@
   --rule: #dcdcdc;
   --accent: #0066ff;
   --accent-hover: #004fc7;
-  --note-link: #00874f;   /* emerald, for links into the notes */
-  --note-link-hover: #006a3e;
+  --note-link: #00b050;   /* emerald, for links into the notes */
+  --note-link-hover: #008f40;
   --thumb-bg: #e7e7e7;
   --tag-bg: #e8e8e8;
   --tag-cqed: #d97706;
@@ -362,7 +362,7 @@ a.plain:hover { color: var(--accent); }
   justify-content: space-between;
   gap: 8px 16px;
   margin-top: 60px;   /* like the sections: space, no line */
-  color: var(--muted);
+  color: var(--head);
   font: 400 var(--fs-xs)/1.5 var(--font-text);
 }
 /* light/dark switch, top right */
