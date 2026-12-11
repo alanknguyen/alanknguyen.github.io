@@ -9,8 +9,10 @@
   --head: #000000;   /* masthead: name, email and links */
   --muted: #6e6e6e;
   --rule: #dcdcdc;
-  --accent: #3760e6;
-  --accent-hover: #2a49b8;
+  --accent: #0066ff;
+  --accent-hover: #004fc7;
+  --note-link: #00874f;   /* emerald, for links into the notes */
+  --note-link-hover: #006a3e;
   --thumb-bg: #e7e7e7;
   --tag-bg: #e8e8e8;
   --tag-cqed: #d97706;
@@ -27,9 +29,9 @@
   --tag-signal: #db2777;
   --venue: #e5484d;
   --venue-sep: #b4b4b4;
-  --font-text: Verdana, Geneva, Tahoma, sans-serif;
-  --font-mono: "Courier New", Courier, monospace;
-  --col: 860px;
+  --font-text: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Menlo, Consolas, "Courier New", monospace;
+  --col: 800px;
   /* type scale: every size on the page is one of these */
   --fs-name: 2rem;          /* 32px */
   --fs-h2: 1.5rem;          /* 24px */
@@ -48,8 +50,10 @@
   --head: #ffffff;
   --muted: #929292;
   --rule: #2c2c2c;
-  --accent: #94adff;
-  --accent-hover: #b3c4ff;
+  --accent: #4d9fff;
+  --accent-hover: #7ab7ff;
+  --note-link: #2ee59d;
+  --note-link-hover: #7cf0c2;
   --thumb-bg: #222222;
   --tag-bg: #262626;
   --tag-cqed: #d6aa62;
@@ -87,6 +91,7 @@ body {
 }
 
 a { color: var(--accent); text-decoration: none; }
+#notes { --accent: var(--note-link); --accent-hover: var(--note-link-hover); }   /* the Notes section's links are emerald */
 a:hover {
   color: var(--accent-hover);
   text-decoration: underline;

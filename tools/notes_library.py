@@ -141,6 +141,8 @@ PAGE = '''<!doctype html>
   <link rel="canonical" href="https://alanknguyen.com/notes/">
   <link rel="icon" href="../favicon.ico?v=3" sizes="any">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,700;1,400&amp;display=swap">
   <link rel="stylesheet" href="../css/site.css?v=@css_v@">
   <link rel="stylesheet" href="../css/library.css?v=@lib_v@">
   <script>
