@@ -1,20 +1,20 @@
 /* alanknguyen.com */
 
 :root {
-  --bg: #f3f3f3;
-  --bg-elev: #fafafa;
+  --bg: #fafafa;
+  --bg-elev: #ffffff;
   --text: #1c1c1c;
   --text-2: #4a4a4a;
   --name: #000000;
   --head: #000000;   /* masthead: name, email and links */
   --muted: #6e6e6e;
-  --rule: #dcdcdc;
+  --rule: #e2e2e2;
   --accent: #0066ff;
   --accent-hover: #004fc7;
   --note-link: #00b050;   /* emerald, for links into the notes */
   --note-link-hover: #008f40;
-  --thumb-bg: #e7e7e7;
-  --tag-bg: #e8e8e8;
+  --thumb-bg: #eeeeee;
+  --tag-bg: #ededed;
   --tag-cqed: #d97706;
   --tag-quantum: #9333ea;
   --tag-comp: #16a34a;
