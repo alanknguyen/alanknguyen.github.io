@@ -11,8 +11,6 @@
   --rule: #e2e2e2;
   --accent: #0066ff;
   --accent-hover: #004fc7;
-  --note-link: #00b050;   /* emerald, for links into the notes */
-  --note-link-hover: #008f40;
   --thumb-bg: #eeeeee;
   --tag-bg: #ededed;
   --tag-cqed: #d97706;
@@ -52,8 +50,6 @@
   --rule: #2c2c2c;
   --accent: #4d9fff;
   --accent-hover: #7ab7ff;
-  --note-link: #2ee59d;
-  --note-link-hover: #7cf0c2;
   --thumb-bg: #222222;
   --tag-bg: #262626;
   --tag-cqed: #d6aa62;
@@ -91,7 +87,6 @@ body {
 }
 
 a { color: var(--accent); text-decoration: none; }
-#notes { --accent: var(--note-link); --accent-hover: var(--note-link-hover); }   /* the Notes section's links are emerald */
 a:hover {
   color: var(--accent-hover);
   text-decoration: underline;
