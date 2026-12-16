@@ -14,7 +14,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 NOTES = os.path.join(ROOT, 'notes')
-LIB_V = '5'  # library.css and library.js; the site's css and js versions come from notes_pages.VERSIONS
+LIB_V = '8'  # library.css and library.js; the site's css and js versions come from notes_pages.VERSIONS
 DISCLAIMER = ('These are my own notes from courses and reading, written mainly for my own reference. '
               'They&rsquo;re working drafts, so expect gaps and errors.')
 
@@ -74,14 +74,13 @@ def parts(c):
             blocks.append((n['group'], [n]))
     out = []
     for group, ns in blocks:
-        head = ''
-        if group:
+        head, part = '', ''
+        if group:  # a part with sub-notes: its number heads the block, its notes are numbered 3.1, 3.2, ...
             part = ns[0]['num'].rstrip('abcdefgh')
-            head = f'<p class="lp-head"><span class="lp-part">Part {e(part)}</span>{e(group)}</p>'
+            head = f'<p class="lp-head"><span class="lp-num">{e(part)}</span>{e(group)}</p>'
         rows = ''.join(
             f'<li><a href="#{a(n["key"])}" title="{a(n["summary"])}">'
-            f'<span class="lp-num">{e(n["num"])}</span><span class="lp-t">{e(n["short"])}</span>'
-            f'<span class="lp-pp">{n["pages"]} pp</span></a></li>' for n in ns)
+            f'<span class="lp-num">{e(f"{part}.{ord(n['num'][-1]) - 96}" if part else n["num"])}</span><span class="lp-t">{e(n["short"])}</span></a></li>' for n in ns)
         out.append(f'          <div class="lp-block">{head}<ol>{rows}</ol></div>')
     return '\n'.join(out)
 
