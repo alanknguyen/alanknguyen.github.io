@@ -17,7 +17,9 @@
   const upNext = document.querySelector('.up-next');
   const upLink = upNext.querySelector('.un-link');
 
-  const label = (n) => `Notes ${n.num} · ${n.short}`;
+  // a note inside a part reads as 3.1, 3.2, ... (its file key keeps the letter: 3a, 3b)
+  const disp = (n) => (/[a-z]$/.test(n.num) ? `${n.num.slice(0, -1)}.${n.num.charCodeAt(n.num.length - 1) - 96}` : n.num);
+  const label = (n) => `Notes ${disp(n)} · ${n.short}`;
 
   // ---- library cards: the notes list and more info open full width under the card;
   // only one notes list is open on the page at a time
@@ -52,20 +54,19 @@
         const g = document.createElement('li');
         g.className = 'rail-group';
         g.innerHTML = '<span class="rg-part"></span><span class="rg-t"></span>';
-        g.querySelector('.rg-part').textContent = `Part ${groupNum(n.num)}`;
+        g.querySelector('.rg-part').textContent = groupNum(n.num);
         g.querySelector('.rg-t').textContent = n.group;
         ol.appendChild(g);
       }
       lastGroup = n.group;
       const li = document.createElement('li');
       li.className = n.group ? 'rail-item sub' : 'rail-item';
-      li.innerHTML = `<a class="rail-note" href="#${n.key}"><span class="rn-num"></span><span class="rn-t"></span><span class="rn-pp"></span></a><ol class="rail-toc" hidden></ol>`;
+      li.innerHTML = `<a class="rail-note" href="#${n.key}"><span class="rn-num"></span><span class="rn-t"></span></a><ol class="rail-toc" hidden></ol>`;
       const a = li.querySelector('.rail-note');
       a.dataset.note = n.key;
       a.title = n.title;
-      li.querySelector('.rn-num').textContent = n.num;
+      li.querySelector('.rn-num').textContent = disp(n);
       li.querySelector('.rn-t').textContent = n.short;
-      li.querySelector('.rn-pp').textContent = n.pages;
       ol.appendChild(li);
     });
     const h = sec.querySelector('.rail-col-h');
@@ -184,8 +185,8 @@
 
   // ---- search: note titles, summaries and every section heading, across all collections
   const index = notes.flatMap((n) => [
-    { n, p: 1, text: `${n.num} ${n.short} ${n.group || ''} ${n.col.title} ${n.summary}`, head: label(n), sub: n.col.title },
-    ...n.toc.map(([, t, p]) => ({ n, p, text: t, head: t, sub: `Notes ${n.num} · page ${p}` })),
+    { n, p: 1, text: `${n.num} ${disp(n)} ${n.short} ${n.group || ''} ${n.col.title} ${n.summary}`, head: label(n), sub: n.col.title },
+    ...n.toc.map(([, t, p]) => ({ n, p, text: t, head: t, sub: `Notes ${disp(n)} · page ${p}` })),
   ]);
   const norm = (s) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
   let hits = [], active = -1;
