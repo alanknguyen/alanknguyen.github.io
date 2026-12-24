@@ -59,8 +59,10 @@
     const target = document.getElementById(btn.dataset.reveal);
     if (!target) return;
     const swap = btn.dataset.swap && document.getElementById(btn.dataset.swap);
+    const closedLabel = btn.textContent;   // data-label-open: the label while the block is open
     const sync = () => {
       btn.setAttribute('aria-expanded', String(!target.hidden));
+      if (btn.dataset.labelOpen) btn.textContent = target.hidden ? closedLabel : btn.dataset.labelOpen;
       if (swap) swap.hidden = !target.hidden;
     };
     sync();

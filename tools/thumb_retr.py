@@ -41,17 +41,17 @@ ep6 = page(12, (80, 345, 775, 572))
 scale(ep6, 2400 / ep6.width).save(f'{ROOT}/img/retr/episodes-all.webp', quality=88, method=6)
 
 # ---- moving: the two rooms at 3x speed, with readable names above them
-# VIDEO is two_stage_vs_timeout.mp4 (968 x 480): Timeout (T = 300) on the left, RETR on the right
-subprocess.run(['ffmpeg', '-v', 'error', '-i', video, '-vf', 'setpts=PTS/3,fps=12,crop=968:380:0:60,scale=560:-2', f'{tmp}/f%04d.png'], check=True)
-font = ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf', 24)
+# VIDEO is r_ok_turns_early.mp4 (968 x 544): timeout with fallback on the left, RETR on the right
+subprocess.run(['ffmpeg', '-v', 'error', '-i', video, '-vf', 'setpts=PTS/3,fps=12,crop=968:412:0:72,scale=560:-2', f'{tmp}/f%04d.png'], check=True)
+font = ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf', 19)
 frames = []
 for f in sorted(glob.glob(f'{tmp}/f*.png')):
     im = Image.open(f).convert('RGB')
     c = Image.new('RGB', (560, 280), 'black')
     c.paste(im, (0, 280 - im.height))
     d = ImageDraw.Draw(c)
-    for t, cx, col in (('Timeout', 140, '#ff9a6b'), ('RETR', 421, '#7db2ff')):
-        d.text((cx, 30), t, font=font, fill=col, anchor='mm')
+    for t, cx, col in (('Timeout with fallback', 140, '#ff9a6b'), ('RETR', 421, '#7db2ff')):
+        d.text((cx, 19), t, font=font, fill=col, anchor='mm')
     frames.append(c)
 frames[0].save(f'{ROOT}/img/thumbs/retr-run.webp', save_all=True, append_images=frames[1:], loop=0, quality=70, method=6,
                duration=[83] * (len(frames) - 1) + [1500])

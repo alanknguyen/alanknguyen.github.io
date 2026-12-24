@@ -204,6 +204,8 @@ a.plain:hover { color: var(--accent); }
 
 .bio p { margin: 0 0 0.6em; line-height: 1.45; }
 .bio p:last-child { margin-bottom: 0; }
+.bio > div[hidden] { display: none; }
+.bio .collapse-toggle { margin-top: 4px; }
 
 /* Sections */
 

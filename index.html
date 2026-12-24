@@ -41,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&amp;family=Noto+Serif+TC:wght@500&amp;text=%E9%98%AE%E9%AD%81%E5%85%83%E3%82%B0%E3%82%A8%E3%83%B3%E3%83%BB%E3%82%B3%E3%82%A4&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=135">
+  <link rel="stylesheet" href="css/site.css?v=136">
   <script>
     // Dark unless the visitor chose light; set before first paint so the page does not flash.
     var t = null; try { t = localStorage.getItem('theme'); } catch (e) {} document.documentElement.dataset.theme = t || 'light';
@@ -73,23 +73,38 @@
   </header>
 
   <section class="bio">
-    <p>
-      I'm a researcher working on robot learning, computational perception, and machine vision systems.
-      I'm at Boston University, advised by <a href="https://sites.bu.edu/depend/people/wenchao-li">Wenchao Li</a> in the
-      <a href="https://sites.bu.edu/depend/">Dependable Computing Lab</a> and co-advised by <a href="https://www.bu.edu/eng/profile/ohn-bar-eshed/">Eshed Ohn-Bar</a> in the
-      <a href="https://eshed1.github.io/">Human-to-Everything (H2X) Lab</a>.
-    </p>
-    <p>
-      I graduated from BU in 2025 with dual degrees in Physics and Computer Science. As an undergraduate, I was
-      fortunate to work with <a href="https://www.bu.edu/eng/profile/lei-tian/">Lei Tian</a> on computational imaging and
-      <a href="https://www.bu.edu/eng/profile/luca-dal-negro/">Luca Dal Negro</a> on nanomaterials for photonic applications. I also co-founded and led
-      the <a href="https://buaisociety.com">BU AI Society</a>.
-    </p>
-    <p>
-      I'm open to research collaborations on reliable perception, vision, and planning systems for robots, and on
-      computational optics, imaging, and numerical simulation of physical systems. Feel free to
-      <a href="#" data-mail-user="nknguyen" data-mail-domain="bu.edu" data-mail-subject="Research collaboration">reach out</a>.
-    </p>
+    <div id="bio-short">
+      <p>
+        I'm a researcher at Boston University working on robot learning and computational perception,
+        advised by <a href="https://sites.bu.edu/depend/people/wenchao-li">Wenchao Li</a>. I graduated from BU in 2025 with
+        degrees in Physics and Computer Science.
+      </p>
+      <p>
+        I'm open to collaborations on reliable perception and control for AI agents, from robots to web agents, as well
+        as physics-informed ML/DL and RL, computer vision, and computational physics. Feel free to <a href="#" data-mail-user="nknguyen" data-mail-domain="bu.edu" data-mail-subject="Research collaboration">reach out</a>.
+      </p>
+    </div>
+    <div id="bio-full" hidden>
+      <p>
+        I'm a researcher at Boston University working on robot learning and computational perception,
+        advised by <a href="https://sites.bu.edu/depend/people/wenchao-li">Wenchao Li</a> in the
+        <a href="https://sites.bu.edu/depend/">Dependable Computing Lab</a> and co-advised by <a href="https://www.bu.edu/eng/profile/ohn-bar-eshed/">Eshed Ohn-Bar</a> in the
+        <a href="https://eshed1.github.io/">Human-to-Everything (H2X) Lab</a>.
+      </p>
+      <p>
+        I graduated from BU in 2025 with degrees in Physics and Computer Science. As an undergraduate, I was
+        fortunate to work with <a href="https://www.bu.edu/eng/profile/lei-tian/">Lei Tian</a> on computational imaging and
+        <a href="https://www.bu.edu/eng/profile/luca-dal-negro/">Luca Dal Negro</a> on nanomaterials for photonic applications. I also co-founded and led
+        the <a href="https://buaisociety.com">BU AI Society</a>.
+      </p>
+      <p>
+        I'm open to research collaborations on reliable perception, planning, and control for AI agents, from robots to
+        web agents, as well as physics-informed machine learning and reinforcement learning, computer vision, and
+        computational optics, imaging, and numerical simulation of physical systems. Feel free to
+        <a href="#" data-mail-user="nknguyen" data-mail-domain="bu.edu" data-mail-subject="Research collaboration">reach out</a>.
+      </p>
+    </div>
+    <button type="button" class="materials-btn collapse-toggle" data-reveal="bio-full" data-swap="bio-short" aria-controls="bio-full" data-label-open="Show Less">Show More</button>
   </section>
 
   <section class="section" id="news" aria-labelledby="news-h">
@@ -113,7 +128,7 @@
       <li class="entry" id="retr">
         <div class="thumb-col">
           <div class="thumb wide">
-            <img src="img/thumbs/retr-results.webp?v=5" data-gif="img/thumbs/retr-run.webp?v=3" alt="The courier layout beside timelines of two episodes: when analyzer A is offline for 4&tau; from departure, RETR switches to B and is served at step 140, keep last at 659; when A is offline for 1&tau; from arrival, keep last is served at step 132 and RETR at 193; on hover, the two-stage task with timeout beside RETR: RETR switches testers as soon as one shuts and finishes at step 344, while timeout finishes at step 860" width="1010" height="505">
+            <img src="img/thumbs/retr-results.webp?v=5" data-gif="img/thumbs/retr-run.webp?v=4" alt="The courier layout beside timelines of two episodes: when analyzer A is offline for 4&tau; from departure, RETR switches to B and is served at step 140, keep last at 659; when A is offline for 1&tau; from arrival, keep last is served at step 132 and RETR at 193; on hover, two simulated robots side by side, where RETR turns to the open analyzer early and finishes first" width="1010" height="505">
           </div>
           <ul class="tags" aria-label="Categories">
             <li class="tag tag-rl">Multi-Task Reinforcement Learning</li>
@@ -133,7 +148,7 @@
             <button type="button" data-reveal="retr-bib" aria-controls="retr-bib">BibTeX</button>
           </p>
           <p class="summary">
-            When a subtask goes offline for an unknown time, should a robot wait or switch? Our rule, RETR, forecasts outages from past ones and switches only when the saving beats a doubling threshold. It has the lowest mean completion time on all five tasks, but switches more than the best tuned baseline.
+            When a subtask goes offline for an unknown time, should a robot wait or switch? We propose RETR, which forecasts outages from past ones and switches only when the expected saving exceeds a threshold that doubles after each switch, which provably bounds switching. Against seven tuned baselines (29 settings) on five tasks, it has the lowest mean completion time on every task but switches more on four.
           </p>
         </div>
         <div class="entry-extra figures" id="retr-figs" hidden>
@@ -196,7 +211,7 @@
             <button type="button" data-reveal="qdip-bib" aria-controls="qdip-bib">BibTeX</button>
           </p>
           <p class="summary">
-            We replace deep image prior&rsquo;s random input with a band-limited code from a 4-qubit circuit. Without jitter or averaging, it raises the best quality by 1.40&nbsp;&plusmn;&nbsp;0.13&nbsp;dB, though classical codes with the same spectrum match it. Measured on an IBM processor with 400 circuits, it matches the exact code at its best step.
+            We replace deep image prior&rsquo;s random input with a band-limited code from a 4-qubit data re-uploading circuit. Without jitter or output averaging, band limit 2 raises the best quality by 1.40&nbsp;&plusmn;&nbsp;0.13&nbsp;dB, but classical codes with the same power spectrum match it. The band limit lets 400 circuits measure the code on an IBM processor, where it matches the exact code at its best step.
           </p>
         </div>
         <div class="entry-extra figures" id="qdip-figs" hidden>
@@ -252,7 +267,7 @@
             <button type="button" data-reveal="qsol-bib" aria-controls="qsol-bib">BibTeX</button>
           </p>
           <p class="summary">
-            We simulate the resonant Jaynes–Cummings model (n̄ = 10). At half the revival time, the field becomes a cat-like state (Wigner negativity &delta; = 0.85) as atom and field nearly disentangle.
+            We simulate the resonant Jaynes–Cummings model (n̄ = 10). At half the revival time, the field becomes a cat-like state (Wigner negativity &delta; = 0.85, purity 0.96) as atom and field nearly disentangle. We compare coherent, thermal, squeezed-vacuum and Fock fields by atomic entropy and logarithmic negativity.
           </p>
         </div>
         <div class="entry-extra figures" id="qsol-figs" hidden>
@@ -392,6 +407,6 @@
 
 </main>
 
-<script src="js/site.js?v=22"></script>
+<script src="js/site.js?v=23"></script>
 </body>
 </html>
