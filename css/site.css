@@ -148,10 +148,10 @@ a.plain:hover { color: var(--accent); }
 .flip-back {
   opacity: 0;
   transform: rotateY(180deg);
-  font-family: "Noto Serif TC", "Songti TC", "Source Han Serif TC", "Noto Serif CJK TC", serif;
-  font-size: 0.8em;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-family: "Noto Sans TC", "PingFang TC", "Heiti TC", "Noto Sans CJK TC", sans-serif;   /* sans, like the Japanese reading and the rest of the page */
+  font-size: 0.78em;
+  font-weight: 400;
+  letter-spacing: 0.04em;
 }
 .flip:hover .flip-inner, .flip:focus-visible .flip-inner, .flip.flipped .flip-inner { transform: rotateY(180deg); }
 .flip:hover .flip-front, .flip:focus-visible .flip-front, .flip.flipped .flip-front { opacity: 0; }
@@ -486,7 +486,7 @@ a.plain:hover { color: var(--accent); }
 }
 .figures figcaption {
   margin-top: 6px;
-  color: var(--muted);
+  color: var(--head);   /* black; white in dark mode */
   font: 400 var(--fs-xs)/1.5 var(--font-text);
 }
 
@@ -497,7 +497,7 @@ a.plain:hover { color: var(--accent); }
   border-radius: 6px;
   background: var(--bg-elev);
   color: var(--text-2);
-  font: 400 var(--fs-xs)/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 400 var(--fs-xs)/1.55 var(--font-mono);
   white-space: pre;
 }
 

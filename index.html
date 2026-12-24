@@ -40,8 +40,8 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&amp;family=Noto+Serif+TC:wght@500&amp;text=%E9%98%AE%E9%AD%81%E5%85%83%E3%82%B0%E3%82%A8%E3%83%B3%E3%83%BB%E3%82%B3%E3%82%A4&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=149">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&amp;family=Noto+Sans+TC:wght@400&amp;text=%E9%98%AE%E9%AD%81%E5%85%83%E3%82%B0%E3%82%A8%E3%83%B3%E3%83%BB%E3%82%B3%E3%82%A4&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=151">
   <script>
     // Dark unless the visitor chose light; set before first paint so the page does not flash.
     var t = null; try { t = localStorage.getItem('theme'); } catch (e) {} document.documentElement.dataset.theme = t || 'light';
@@ -128,7 +128,7 @@
             <a role="link" aria-disabled="true">PDF</a><!-- add the camera-ready PDF here -->
             <a role="link" aria-disabled="true">arXiv</a><!-- add the arXiv link here once it is posted -->
             <a role="link" aria-disabled="true">Code</a><!-- add the code link here once it is public -->
-            <button type="button" data-reveal="retr-figs" aria-controls="retr-figs">Figures</button>
+            <button type="button" data-reveal="retr-figs" data-reveal-group="figures" aria-controls="retr-figs">Figures</button>
             <button type="button" data-reveal="retr-bib" aria-controls="retr-bib">BibTeX</button>
           </p>
           <p class="summary">
@@ -191,7 +191,7 @@
             <a href="files/quantum-fourier-dip-extended.pdf?v=1">Extended</a>
             <a role="link" aria-disabled="true">arXiv</a><!-- add the arXiv link here once it is posted -->
             <a role="link" aria-disabled="true">Code</a><!-- add the code link here once it is public -->
-            <button type="button" data-reveal="qdip-figs" aria-controls="qdip-figs">Figures</button>
+            <button type="button" data-reveal="qdip-figs" data-reveal-group="figures" aria-controls="qdip-figs">Figures</button>
             <button type="button" data-reveal="qdip-bib" aria-controls="qdip-bib">BibTeX</button>
           </p>
           <p class="summary">
@@ -247,7 +247,7 @@
             <a href="https://www.researchgate.net/publication/404323301_Quantum_States_of_Light_in_Cavity_QED_A_Computational_Study_of_Wigner_Function_Dynamics_and_Atom-Field_Entanglement_in_the_Jaynes-Cummings_Model">ResearchGate</a>
             <a href="https://github.com/alanknguyen/QSOL_CQED">Code</a>
             <a href="https://doi.org/10.5281/zenodo.24262358">Zenodo</a>
-            <button type="button" data-reveal="qsol-figs" aria-controls="qsol-figs">Figures</button>
+            <button type="button" data-reveal="qsol-figs" data-reveal-group="figures" aria-controls="qsol-figs">Figures</button>
             <button type="button" data-reveal="qsol-bib" aria-controls="qsol-bib">BibTeX</button>
           </p>
           <p class="summary">
@@ -389,6 +389,6 @@
 
 </main>
 
-<script src="js/site.js?v=26"></script>
+<script src="js/site.js?v=27"></script>
 </body>
 </html>

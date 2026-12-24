@@ -58,6 +58,8 @@
   });
 
   // figure strips, bibtex and more-info blocks under an entry; data-swap hides another block while one is open
+  // buttons sharing a data-reveal-group open one at a time (e.g. the Figures panels)
+  const closers = {};
   document.querySelectorAll('[data-reveal]').forEach((btn) => {
     const target = document.getElementById(btn.dataset.reveal);
     if (!target) return;
@@ -74,8 +76,17 @@
     // a link to something inside a closed block (e.g. #teaching) opens it
     if (target.hidden && location.hash.length > 1 && target.querySelector(location.hash.replace(/[^\w#-]/g, ''))) target.hidden = false;
     sync();
+    const group = btn.dataset.revealGroup;
+    const close = () => {
+      if (target.hidden) return;
+      target.hidden = true;
+      target.querySelectorAll('video').forEach((v) => v.pause());
+      sync();
+    };
+    if (group) (closers[group] ||= []).push(close);
     btn.addEventListener('click', () => {
-      target.hidden = !target.hidden;
+      if (target.hidden && group) closers[group].forEach((c) => c());
+      if (target.hidden) target.hidden = false; else close();
       sync();
     });
   });

@@ -13,9 +13,9 @@
   padding: 22px 14px 28px 18px;
   border-right: 1px solid var(--rule);
   background: var(--bg);
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
 }
-.notes-toc-title { margin: 0 0 10px 8px; color: var(--muted); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.notes-toc-title { margin: 0 0 10px 8px; color: var(--muted); font-size: var(--fs-xs); letter-spacing: 0.06em; text-transform: uppercase; }
 .notes-toc a { display: block; padding: 3px 8px; border-radius: 4px; color: var(--text-2); line-height: 1.4; }
 .notes-toc a:hover { background: var(--tag-bg); color: var(--accent); text-decoration: none; }
 .notes-toc .toc-1 { margin-top: 8px; color: var(--text); font-weight: 700; }
@@ -78,7 +78,7 @@
   background: var(--bg-elev);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
   color: var(--text-2);
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
   white-space: nowrap;
 }
 .notes-bar button {
