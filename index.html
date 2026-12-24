@@ -41,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&amp;family=Noto+Serif+TC:wght@500&amp;text=%E9%98%AE%E9%AD%81%E5%85%83%E3%82%B0%E3%82%A8%E3%83%B3%E3%83%BB%E3%82%B3%E3%82%A4&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=144">
+  <link rel="stylesheet" href="css/site.css?v=149">
   <script>
     // Dark unless the visitor chose light; set before first paint so the page does not flash.
     var t = null; try { t = localStorage.getItem('theme'); } catch (e) {} document.documentElement.dataset.theme = t || 'light';
@@ -93,8 +93,8 @@
 
   <section class="section" id="news" aria-labelledby="news-h">
     <h2 id="news-h">News</h2>
-    <!-- newest first; the four newest show, the rest open from "Show more" -->
-    <ul class="cv" id="news-list" data-show="4">
+    <!-- newest first; the six newest show; the triangle by the title opens the rest -->
+    <ul class="cv" id="news-list" data-show="6">
       <li><span class="cv-when">Dec 2026</span><div class="cv-what"><a href="#retr">Paper</a> accepted at the MultiRobust Workshop at AAAI-27.</div></li>
       <li><span class="cv-when">Dec 2026</span><div class="cv-what"><a href="files/quantum-fourier-dip.pdf?v=3">Paper</a> accepted at the QC+AI Workshop at AAAI-27.</div></li>
       <li><span class="cv-when">Oct 2026</span><div class="cv-what">Gave a talk at the <a href="https://buaisociety.com">BU AI Society</a> on temporal asymmetry in end-to-end driving.</div></li>
@@ -323,21 +323,21 @@
   </section>
 
   <section class="section" id="notes" aria-labelledby="notes-h">
-    <h2 id="notes-h">Notes</h2>
-    <p class="section-note">These are my own notes from courses and reading, written mainly for my own reference. They&rsquo;re working drafts, so expect gaps and errors.</p>
-    <ul class="cv collapse-summary" id="notes-summary">
-      <li><span class="cv-when">2025</span><div class="cv-what"><a href="notes/optimal-robust-control/1/">Theory of Optimal and Robust Control</a></div></li>
-      <li><span class="cv-when">2025</span><div class="cv-what"><a href="notes/dynamic-programming-stochastic-control/1a/">Dynamic Programming and Stochastic Control</a></div></li>
-    </ul>
+    <h2 id="notes-h">Writings</h2>
     <p class="section-links">
       <a class="materials-btn collapse-toggle page-link" href="notes/">Notes Library</a>
       <a class="materials-btn collapse-toggle no-arrow" href="#" data-mail-user="nknguyen" data-mail-domain="bu.edu" data-mail-subject="Erratum: Notes">Errata</a>
     </p>
+    <p class="section-note">These are my own notes from courses and reading, written mainly for my own reference. They&rsquo;re dense rather than tutorial-style, so they aren&rsquo;t the easiest way to learn a subject, and as working drafts they have gaps and errors.</p>
+    <ul class="cv collapse-summary" id="notes-summary">
+      <li><span class="cv-when">2025</span><div class="cv-what"><a href="notes/optimal-robust-control/1/">Theory of Optimal and Robust Control</a></div></li>
+      <li><span class="cv-when">2025</span><div class="cv-what"><a href="notes/dynamic-programming-stochastic-control/1a/">Dynamic Programming and Stochastic Control</a></div></li>
+    </ul>
   </section>
 
   <section class="section" id="experience" aria-labelledby="experience-h">
     <h2 id="experience-h">Experience</h2>
-    <ul class="cv">
+    <ul class="cv" id="experience-list" data-show="2">
       <li><span class="cv-when">2026 – Present</span><div class="cv-what">Affiliate Researcher, <a href="https://eshed1.github.io/">Human-to-Everything (H2X) Lab</a></div></li>
       <li><span class="cv-when">2025 – Present</span><div class="cv-what">Junior Researcher, <a href="https://sites.bu.edu/depend/">Dependable Computing Lab</a></div></li>
       <li><span class="cv-when">Summer 2025</span><div class="cv-what">Summer Intern, <a href="https://scale.com">Scale</a></div></li>
@@ -346,41 +346,39 @@
   </section>
 
   <section class="section" id="teaching" aria-labelledby="teaching-h">
-    <h2 id="teaching-h">Teaching</h2>
+    <h2 id="teaching-h">Teaching<button type="button" class="materials-btn collapse-toggle tri-toggle" data-reveal="teaching-full" data-swap="teaching-summary" aria-controls="teaching-full" aria-label="Show details" data-label-open="Hide details"></button></h2>
     <ul class="cv collapse-summary" id="teaching-summary">
       <li><span class="cv-when">2024 – 2026</span><div class="cv-what">Teaching Assistant, Boston University</div></li>
       <li><span class="cv-when">2023</span><div class="cv-what">Learning Assistant, Boston University</div></li>
     </ul>
     <div class="collapse-full" id="teaching-full" hidden>
-      <p class="org">Teaching Assistant, Boston University<br><span class="cv-note">Department of Electrical and Computer Engineering</span></p>
+      <p class="org">Teaching Assistant, Boston University, Department of Electrical and Computer Engineering</p>
       <ul class="cv">
-        <li><span class="cv-when">Fall 2026</span><div class="cv-what">EC 545: Cyber-Physical Systems (Graduate Level)<br><span class="cv-note">with <a class="plain" href="https://www.bu.edu/eng/profile/wenchao-li-ph-d/">Prof. Wenchao Li</a></span></div></li>
-        <li><span class="cv-when">Spring 2026</span><div class="cv-what">EC 575: Semiconductor Devices (Graduate Level)<br><span class="cv-note">with <a class="plain" href="https://www.bu.edu/eng/profile/enrico-bellotti/">Prof. Enrico Bellotti</a></span></div></li>
-        <li><span class="cv-when">Fall 2025</span><div class="cv-what">EC 574: Physics of Semiconductor Materials (Graduate Level)<br><span class="cv-note">with <a class="plain" href="https://www.bu.edu/eng/profile/enrico-bellotti/">Prof. Enrico Bellotti</a></span></div></li>
-        <li><span class="cv-when">Spring 2025</span><div class="cv-what">EC 575: Semiconductor Devices (Graduate Level)<br><span class="cv-note">with <a class="plain" href="https://www.bu.edu/eng/profile/enrico-bellotti/">Prof. Enrico Bellotti</a></span></div></li>
+        <li><span class="cv-when">Fall 2026</span><div class="cv-what">ENG EC 545: Cyber-Physical Systems (Graduate Level) with <a class="plain" href="https://www.bu.edu/eng/profile/wenchao-li-ph-d/">Prof. Wenchao Li</a></div></li>
+        <li><span class="cv-when">Spring 2026</span><div class="cv-what">ENG EC 575: Semiconductor Devices (Graduate Level) with <a class="plain" href="https://www.bu.edu/eng/profile/enrico-bellotti/">Prof. Enrico Bellotti</a></div></li>
+        <li><span class="cv-when">Fall 2025</span><div class="cv-what">ENG EC 574: Physics of Semiconductor Materials (Graduate Level) with <a class="plain" href="https://www.bu.edu/eng/profile/enrico-bellotti/">Prof. Enrico Bellotti</a></div></li>
+        <li><span class="cv-when">Spring 2025</span><div class="cv-what">ENG EC 575: Semiconductor Devices (Graduate Level) with <a class="plain" href="https://www.bu.edu/eng/profile/enrico-bellotti/">Prof. Enrico Bellotti</a></div></li>
       </ul>
-      <p class="org">Learning Assistant, Boston University<br><span class="cv-note">Department of Physics</span></p>
+      <p class="org">Learning Assistant, Boston University, Department of Physics</p>
       <ul class="cv">
-        <li><span class="cv-when">Spring 2023</span><div class="cv-what">PY 212: General Physics II<br><span class="cv-note">with <a class="plain" href="https://www.bu.edu/physics/profile/wanzheng-hu/">Prof. Wanzheng Hu</a></span></div></li>
+        <li><span class="cv-when">Spring 2023</span><div class="cv-what">CAS PY 212: General Physics II with <a class="plain" href="https://www.bu.edu/physics/profile/wanzheng-hu/">Prof. Wanzheng Hu</a></div></li>
       </ul>
     </div>
-    <button type="button" class="materials-btn collapse-toggle tri-toggle" data-reveal="teaching-full" data-swap="teaching-summary" aria-controls="teaching-full" aria-label="Show details" data-label-open="Hide details"></button>
   </section>
 
   <section class="section" id="service" aria-labelledby="service-h">
-    <h2 id="service-h">Service</h2>
+    <h2 id="service-h">Service<button type="button" class="materials-btn collapse-toggle tri-toggle" data-reveal="service-full" data-swap="service-summary" aria-controls="service-full" aria-label="Show details" data-label-open="Hide details"></button></h2>
     <ul class="cv collapse-summary" id="service-summary">
       <li><span class="cv-when">2023 – 2025</span><div class="cv-what">Co-Founder and President, <a href="https://buaisociety.com">Boston University AI Society</a></div></li>
       <li><span class="cv-when">2022</span><div class="cv-what">Founder and President, <a href="https://www.instagram.com/buchessclub/">Boston University Chess Club</a></div></li>
     </ul>
     <ul class="cv collapse-full" id="service-full" hidden>
-      <li><span class="cv-when">2023 – 2025</span><div class="cv-what">Co-Founder and President, <a href="https://buaisociety.com">Boston University AI Society</a><br><span class="cv-note">Built BU's largest technical AI community; raised $10,000+ for robotics hardware; led its vision group.</span></div></li>
-      <li><span class="cv-when">2023 – 2025</span><div class="cv-what">Student AI Advisor, <a href="https://www.bustudentgov.com/">Boston University Student Government</a><br><span class="cv-note">Committee reporting to BU's President; advised on <a href="https://www.bu.edu/articles/2025/terriergpt-free-access-to-leading-chatbots">TerrierGPT</a> during and after development.</span></div></li>
-      <li><span class="cv-when">2023 – 2025</span><div class="cv-what">Committee Member, <a href="https://www.bu.edu/spark/students/ignite/">Boston University Ignite Student Council</a><br><span class="cv-note">Approved club funding; connected CS and engineering clubs for joint projects.</span></div></li>
-      <li><span class="cv-when">2023 – 2025</span><div class="cv-what">Undergraduate Representative, <a href="https://www.bu.edu/photonics/community/student-society/">Boston University Photonics Student Society</a><br><span class="cv-note">BUPSS and Optica (OSA) member; BU undergrad rep to IEEE Photonics and Optica; ran optics talks.</span></div></li>
-      <li><span class="cv-when">2022</span><div class="cv-what">Founder and President, <a href="https://www.instagram.com/buchessclub/">Boston University Chess Club</a><br><span class="cv-note">Started BU's student chess club.</span></div></li>
+      <li><span class="cv-when">2023 – 2025</span><div class="cv-what">Co-Founder and President, <a href="https://buaisociety.com">Boston University AI Society</a></div></li>
+      <li><span class="cv-when">2023 – 2025</span><div class="cv-what">Student AI Advisor, <a href="https://www.bustudentgov.com/">Boston University Student Government</a></div></li>
+      <li><span class="cv-when">2023 – 2025</span><div class="cv-what">Committee Member, <a href="https://www.bu.edu/spark/students/ignite/">Boston University Ignite Student Council</a></div></li>
+      <li><span class="cv-when">2023 – 2025</span><div class="cv-what">Undergraduate Representative, <a href="https://www.bu.edu/photonics/community/student-society/">Boston University Photonics Student Society</a></div></li>
+      <li><span class="cv-when">2022</span><div class="cv-what">Founder and President, <a href="https://www.instagram.com/buchessclub/">Boston University Chess Club</a></div></li>
     </ul>
-    <button type="button" class="materials-btn collapse-toggle tri-toggle" data-reveal="service-full" data-swap="service-summary" aria-controls="service-full" aria-label="Show details" data-label-open="Hide details"></button>
   </section>
 
   <footer class="footer">
@@ -391,6 +389,6 @@
 
 </main>
 
-<script src="js/site.js?v=24"></script>
+<script src="js/site.js?v=26"></script>
 </body>
 </html>

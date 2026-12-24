@@ -210,6 +210,7 @@ a.plain:hover { color: var(--accent); }
 .section {
   margin-top: 22px;   /* no divider lines between sections; the space alone separates them */
 }
+:is(#books, #notes) { margin-top: 30px; }   /* a little more air after the research and book entries */
 
 .section h2 {
   margin: 0 0 14px;
@@ -593,6 +594,7 @@ a.plain:hover { color: var(--accent); }
 /* a row of small links under a section (Notes: Details and Errata) */
 .section-links { display: flex; gap: 14px; margin: 6px 0 0; }
 .section-links .materials-btn { margin: 0; }
+#notes h2 + .section-links { margin: -4px 0 8px; }   /* Writings: the library and errata links sit right under the heading */
 .materials-btn.no-arrow::after { content: none; }
 /* expand toggles shown as a triangle only (intro, News, Teaching, Service); the label is in aria-label */
 .tri-toggle {
@@ -611,6 +613,7 @@ a.plain:hover { color: var(--accent); }
 }
 .tri-toggle::after { content: "\25BC"; margin: 0; font-size: 14px; line-height: 1; transition: transform 0.15s ease; }
 .tri-toggle[aria-expanded="true"]::after { transform: rotate(180deg); }
+h2 .tri-toggle { display: inline-flex; width: 26px; height: 22px; margin: 0 0 0 6px; vertical-align: 1px; }
 .tri-toggle:hover { color: var(--accent-hover); text-decoration: none; background: var(--tag-bg); }
 .collapse-full[hidden], .collapse-summary[hidden] { display: none; }
 .topic-list { margin: 0; padding-left: 20px; font-size: var(--fs-body); line-height: 1.55; }

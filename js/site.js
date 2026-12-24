@@ -53,7 +53,8 @@
     };
     btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
     set(false);
-    list.after(btn);
+    const title = list.closest('section')?.querySelector('h2');   // the triangle sits beside the section title
+    if (title) title.append(btn); else list.after(btn);
   });
 
   // figure strips, bibtex and more-info blocks under an entry; data-swap hides another block while one is open
@@ -70,6 +71,8 @@
       }
       if (swap) swap.hidden = !target.hidden;
     };
+    // a link to something inside a closed block (e.g. #teaching) opens it
+    if (target.hidden && location.hash.length > 1 && target.querySelector(location.hash.replace(/[^\w#-]/g, ''))) target.hidden = false;
     sync();
     btn.addEventListener('click', () => {
       target.hidden = !target.hidden;
