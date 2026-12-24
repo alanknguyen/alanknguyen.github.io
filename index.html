@@ -113,7 +113,7 @@
       <li class="entry" id="retr">
         <div class="thumb-col">
           <div class="thumb wide">
-            <img src="img/thumbs/retr-results.webp?v=3" data-gif="img/thumbs/retr-run.webp?v=2" alt="The two test worlds, a robot room and a letter grid, beside timelines of two episodes comparing RETR with timeout with fallback; on hover, two simulated robots side by side, where RETR turns to the open analyzer early and finishes first" width="1200" height="600">
+            <img src="img/thumbs/retr-results.webp?v=5" data-gif="img/thumbs/retr-run.webp?v=2" alt="The courier layout beside timelines of two episodes: when analyzer A is offline for 4&tau; from departure, RETR switches to B and is served at step 140, keep last at 659; when A is offline for 1&tau; from arrival, keep last is served at step 132 and RETR at 193; on hover, two simulated robots side by side, where RETR turns to the open analyzer early and finishes first" width="1010" height="505">
           </div>
           <ul class="tags" aria-label="Categories">
             <li class="tag tag-rl">Multi-Task Reinforcement Learning</li>
@@ -133,33 +133,33 @@
             <button type="button" data-reveal="retr-bib" aria-controls="retr-bib">BibTeX</button>
           </p>
           <p class="summary">
-            When a subtask goes offline for an unknown time, should a robot wait or switch to an alternative? RETR (robust
-            event-triggered replanning) forecasts outages from past ones and switches only when the expected saving exceeds a
-            threshold that doubles after each switch, which provably bounds switching when outages are bounded. With no
-            retraining, it has the lowest mean completion time of 29 rule settings on all five tasks, but it switches more often
-            than the best tuned baseline on four.
+            When a subtask goes offline for an unknown time, should a robot wait or switch? Our rule, RETR, forecasts outages from past ones and switches only when the saving beats a doubling threshold. It has the lowest mean completion time on all five tasks, but switches more than the best tuned baseline.
           </p>
         </div>
         <div class="entry-extra figures" id="retr-figs" hidden>
           <figure>
-            <a href="img/retr/results.webp?v=3"><img src="img/retr/results.webp?v=3" alt="Left: the robot world and the LetterWorld grid, with collection, analyzers, storage and restricted regions. Right: timelines of two courier episodes. In a long outage RETR finishes at step 140 and timeout with fallback at 659; in a short outage RETR finishes at 193 and timeout with fallback at 132" width="2400" height="1200" loading="lazy"></a>
-            <figcaption>Left: the two worlds, with collection (C), analyzers A and B, storage (S) and restricted regions (hatched). Right: two courier episodes. In a long outage of A, RETR switches to B at once and finishes first. In a short outage, waiting is faster: RETR switches to B and back. Light bars: heading to A. Dark bars: heading to B. Stars: subtask completed.</figcaption>
+            <a href="img/retr/method-worlds.webp?v=1"><img src="img/retr/method-worlds.webp?v=1" alt="Left: a flowchart of RETR at each step: observe the alternatives, forecast when each will be available, estimate the time to complete the subtask at each, and switch only if the saving exceeds a doubling threshold. Right: the robot world and the LetterWorld grid" width="2400" height="745" loading="lazy"></a>
+            <figcaption>Left: RETR at every step of a decision point. It switches from target <i>u</i> to alternative <i>v</i> only when the expected saving exceeds &mu;<sub>0</sub>2<sup><i>k</i></sup>, where <i>k</i> counts the switches so far, so each switch doubles the threshold. Right: the two worlds, with collection (C), analyzers A and B, storage (S) and restricted regions (hatched).</figcaption>
           </figure>
           <figure>
-            <a href="img/retr/slowdown.webp?v=2"><img src="img/retr/slowdown.webp?v=2" alt="Slowdown of RETR and the baseline rules against outage length, in five panels by when the outage starts" width="2000" height="456" loading="lazy"></a>
+            <a href="img/retr/slowdown.webp?v=3"><img src="img/retr/slowdown.webp?v=3" alt="Slowdown of RETR and the baseline rules against outage length, in five panels by when the outage starts" width="2000" height="456" loading="lazy"></a>
             <figcaption>Slowdown on the courier task in each outage scenario (lower is better; 1 is as fast as the best baseline setting there). &tau; is the distance between the two analyzers.</figcaption>
           </figure>
           <figure>
-            <video src="img/retr/learns.mp4?v=1" poster="img/retr/learns.webp?v=1" width="968" height="544" controls muted loop playsinline preload="none" aria-label="Video of three deliveries: timeout with fallback beside RETR"></video>
-            <figcaption>Three deliveries, with each analyzer going offline in its own rhythm. RETR remembers how long past outages lasted and finishes at step 1,546; timeout with fallback (labeled &ldquo;keep last&rdquo; in the video) finishes at step 3,298.</figcaption>
+            <a href="img/retr/episodes-all.webp?v=1"><img src="img/retr/episodes-all.webp?v=1" alt="Five panels, one logged episode per task, each with a top-down layout showing RETR's path and a timeline comparing RETR with timeout with fallback" width="2400" height="784" loading="lazy"></a>
+            <figcaption>One logged episode per task. Top: the layout and RETR&rsquo;s path; the cross marks the agent when the outage starts and the star where it completes the subtask. Bottom: the target under RETR and timeout with fallback, with the step at which each completes the subtask.</figcaption>
           </figure>
           <figure>
-            <video src="img/retr/no-chase.mp4?v=1" poster="img/retr/no-chase.webp?v=1" width="968" height="544" controls muted loop playsinline preload="none" aria-label="Video of alternating outages: delayed switch beside RETR"></video>
-            <figcaption>The analyzers take turns being offline. Delayed switch (labeled &ldquo;fixed lag&rdquo;), which switches after its target has been offline for 100 steps, goes back and forth and runs out of time at step 2,000. RETR goes to the open one and finishes at step 238.</figcaption>
+            <video src="img/retr/three-analyzer.mp4?v=1" poster="img/retr/three-analyzer.webp?v=1" width="968" height="480" controls muted loop playsinline preload="none" aria-label="Video of the three-analyzer task: ski rental beside RETR"></video>
+            <figcaption>Three-analyzer task, ski rental (&beta; = 0.25, the best tuned baseline) beside RETR. Two of the three analyzers are shut at any time, and the open one changes every 153 steps. Ski rental switches four times, keeps arriving at shut analyzers and finishes at step 947. RETR switches once, from D to B at step 122, and finishes at step 330.</figcaption>
           </figure>
           <figure>
-            <video src="img/retr/short-outage.mp4?v=1" poster="img/retr/short-outage.webp?v=1" width="968" height="544" controls muted loop playsinline preload="none" aria-label="Video of a short outage: timeout with fallback beside RETR"></video>
-            <figcaption>A case where RETR is slower. Analyzer A goes offline briefly just as the robot arrives. Timeout with fallback (labeled &ldquo;keep last&rdquo;) waits and finishes at step 267; RETR leaves, turns back and finishes at step 325.</figcaption>
+            <video src="img/retr/letterworld.mp4?v=1" poster="img/retr/letterworld.webp?v=1" width="968" height="480" controls muted loop playsinline preload="none" aria-label="Video of LetterWorld: always wait beside RETR"></video>
+            <figcaption>LetterWorld, always wait beside RETR. Analyzer B shuts at step 169, while the agent is heading there, and stays shut until step 539. Always wait sits at B until it opens and finishes at step 714. RETR turns to A and finishes at step 420.</figcaption>
+          </figure>
+          <figure>
+            <video src="img/retr/two-stage-loss.mp4?v=1" poster="img/retr/two-stage-loss.webp?v=1" width="968" height="480" controls muted loop playsinline preload="none" aria-label="Video of a two-stage episode that RETR loses: ski rental beside RETR"></video>
+            <figcaption>A case RETR loses, on the two-stage task. Tester T2 is shut only from step 185 to 292. Ski rental waits at T2, is served at step 292 and finishes at step 440. RETR turns to T1 when T2 shuts and back when it reopens, so it is served 96 steps later and finishes at step 709.</figcaption>
           </figure>
         </div>
 <pre class="entry-extra bibtex" id="retr-bib" hidden>@misc{nguyen2026retr,
@@ -196,12 +196,7 @@
             <button type="button" data-reveal="qdip-bib" aria-controls="qdip-bib">BibTeX</button>
           </p>
           <p class="summary">
-            Deep image prior denoises an image by fitting an untrained network and stopping before the noise is fitted. This work
-            replaces the network&rsquo;s random input with a band-limited code from a 4-qubit data re-uploading circuit. Without
-            input jitter and output averaging, the code with band limit 2 raises the best quality by
-            1.40&nbsp;&plusmn;&nbsp;0.13&nbsp;dB; classical copies with the same power spectrum match it at the best step. The
-            band limit lets 400 circuits measure a code on an IBM processor; without jitter, it is level with the exact code at
-            its best step.
+            We replace deep image prior&rsquo;s random input with a band-limited code from a 4-qubit circuit. Without jitter or averaging, it raises the best quality by 1.40&nbsp;&plusmn;&nbsp;0.13&nbsp;dB, though classical codes with the same spectrum match it. Measured on an IBM processor with 400 circuits, it matches the exact code at its best step.
           </p>
         </div>
         <div class="entry-extra figures" id="qdip-figs" hidden>
@@ -257,10 +252,7 @@
             <button type="button" data-reveal="qsol-bib" aria-controls="qsol-bib">BibTeX</button>
           </p>
           <p class="summary">
-            A numerical study of the resonant Jaynes–Cummings model (n̄ = 10). Time-resolved Wigner functions show
-            the coherent field becoming a Schrödinger-cat-like state at half the revival time (Wigner negativity
-            &delta; = 0.85, purity 0.96), where the atom and field nearly disentangle; coherent, thermal,
-            squeezed-vacuum and Fock fields are compared through the reduced atomic entropy and the logarithmic negativity.
+            We simulate the resonant Jaynes–Cummings model (n̄ = 10). At half the revival time, the field becomes a cat-like state (Wigner negativity &delta; = 0.85) as atom and field nearly disentangle.
           </p>
         </div>
         <div class="entry-extra figures" id="qsol-figs" hidden>

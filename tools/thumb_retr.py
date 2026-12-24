@@ -1,10 +1,11 @@
 """Images for the Wait or Switch (RETR) entry.
 
 usage: python3 tools/thumb_retr.py PAPER.pdf VIDEO.mp4   (the accepted, 17-page version)
-  img/retr/results.webp        Figures 2 and 4 of the paper combined, 2400 x 1200
-  img/retr/slowdown.webp       Figure 3, 2000 wide
-  img/thumbs/retr-results.webp the same at 1200 x 600, the still thumbnail
+  img/retr/method-worlds.webp  Figures 1 and 2 side by side
+  img/retr/slowdown.webp       Figure 3
+  img/retr/episodes-all.webp   Figure 6
   img/thumbs/retr-run.webp     the side-by-side run as an animated 2:1 thumbnail, played on hover
+The still thumbnail, img/thumbs/retr-results.webp, is a figure supplied by the authors, not built here.
 Needs pdftoppm, ffmpeg and Pillow.
 """
 import glob, os, subprocess, sys, tempfile
@@ -27,22 +28,17 @@ def scale(im, s):
     return im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
 
 
-# ---- still: Figure 2's two worlds stacked on the left, Figure 4 (two episodes) on the right
-robot, letter = page(4, (76, 402, 250, 548)), page(4, (270, 402, 402, 548))
-episodes = page(6, (444, 340, 778, 531))
-out = Image.new('RGB', (2400, 1200), 'white')
-x = 30
-for i, w in enumerate((robot, letter)):
-    w = scale(w, 580 / w.height)
-    out.paste(w, (x + (691 - w.width) // 2, 10 + i * 595))
-e = scale(episodes, 1600 / episodes.width)
-out.paste(e, (770, (1200 - e.height) // 2))
-out.save(f'{ROOT}/img/retr/results.webp', quality=88, method=6)
-out.resize((1200, 600), Image.LANCZOS).save(f'{ROOT}/img/thumbs/retr-results.webp', quality=90, method=6)
-
-# ---- Figure 3 (slowdown in each outage scenario), for the Figures panel
+# ---- Figures panel: Figures 1 + 2 side by side, Figure 3, Figure 6
+flow, worlds = page(2, (450, 362, 775, 628)), page(4, (76, 402, 404, 548))
+H = 760
+flow, worlds = scale(flow, H / flow.height), scale(worlds, (H - 120) / worlds.height)
+both = Image.new('RGB', (flow.width + 80 + worlds.width, H), 'white')
+both.paste(flow, (0, 0)); both.paste(worlds, (flow.width + 80, (H - worlds.height) // 2))
+scale(both, 2400 / both.width).save(f'{ROOT}/img/retr/method-worlds.webp', quality=88, method=6)
 slow = page(6, (76, 74, 778, 234))
 scale(slow, 2000 / slow.width).save(f'{ROOT}/img/retr/slowdown.webp', quality=88, method=6)
+ep6 = page(12, (80, 345, 775, 572))
+scale(ep6, 2400 / ep6.width).save(f'{ROOT}/img/retr/episodes-all.webp', quality=88, method=6)
 
 # ---- moving: the two rooms at 3x speed, with readable names above them
 subprocess.run(['ffmpeg', '-v', 'error', '-i', video, '-vf', 'setpts=PTS/3,fps=12,crop=968:412:0:72,scale=560:-2', f'{tmp}/f%04d.png'], check=True)
