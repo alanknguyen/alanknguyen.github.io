@@ -354,6 +354,20 @@ a.plain:hover { color: var(--accent); }
 .cv-what { font-size: var(--fs-body); line-height: 1.4; }
 .cv-what b { font-weight: 700; }
 .cv-note { color: var(--text-2); font-size: var(--fs-small); }
+.cv li[hidden] { display: none; }
+/* "Show older" under a shortened list, lined up with the text column */
+.list-more {
+  margin: 4px 0 0 128px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 400 var(--fs-small)/1.4 var(--font-text);
+  cursor: pointer;
+}
+.list-more:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+.list-more::after { content: "\25BE"; display: inline-block; margin-left: 4px; line-height: 1; transition: transform 0.15s ease; }
+.list-more[aria-expanded="true"]::after { transform: rotate(180deg); }
 
 /* Footer */
 
@@ -402,6 +416,7 @@ a.plain:hover { color: var(--accent); }
   .entry { grid-template-columns: 1fr; gap: 12px; }
   .thumb { max-width: 420px; }
   .cv li { grid-template-columns: 100px 1fr; gap: 0 12px; }
+  .list-more { margin-left: 112px; }
 }
 
 @media (max-width: 400px) {

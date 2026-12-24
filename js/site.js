@@ -36,6 +36,24 @@
     document.querySelectorAll('.flip').forEach((el) => el.addEventListener('click', () => el.classList.toggle('flipped')));
   }
 
+  // news: the first few items show; a link under the dates opens the older ones
+  document.querySelectorAll('ul[data-show]').forEach((list) => {
+    const older = [...list.children].slice(Number(list.dataset.show));
+    if (!older.length) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'list-more';
+    btn.setAttribute('aria-controls', list.id);
+    const set = (open) => {
+      older.forEach((li) => { li.hidden = !open; });
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Show less' : `Show older (${older.length})`;
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    set(false);
+    list.after(btn);
+  });
+
   // figure strips, bibtex and more-info blocks under an entry; data-swap hides another block while one is open
   document.querySelectorAll('[data-reveal]').forEach((btn) => {
     const target = document.getElementById(btn.dataset.reveal);

@@ -41,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&amp;family=Noto+Serif+TC:wght@500&amp;text=%E9%98%AE%E9%AD%81%E5%85%83%E3%82%B0%E3%82%A8%E3%83%B3%E3%83%BB%E3%82%B3%E3%82%A4&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=133">
+  <link rel="stylesheet" href="css/site.css?v=134">
   <script>
     // Dark unless the visitor chose light; set before first paint so the page does not flash.
     var t = null; try { t = localStorage.getItem('theme'); } catch (e) {} document.documentElement.dataset.theme = t || 'light';
@@ -94,7 +94,8 @@
 
   <section class="section" id="news" aria-labelledby="news-h">
     <h2 id="news-h">News</h2>
-    <ul class="cv">
+    <!-- newest first; the five newest show, the rest open from "Show older" -->
+    <ul class="cv" id="news-list" data-show="5">
       <li><span class="cv-when">Dec 2026</span><div class="cv-what"><a href="#retr">Paper</a> accepted at the MultiRobust Workshop at AAAI-27.</div></li>
       <li><span class="cv-when">Dec 2026</span><div class="cv-what"><a href="files/quantum-fourier-dip.pdf?v=3">Paper</a> accepted at the QC+AI Workshop at AAAI-27.</div></li>
       <li><span class="cv-when">Oct 2026</span><div class="cv-what">Gave a talk at the <a href="https://buaisociety.com">BU AI Society</a> on temporal asymmetry in end-to-end driving.</div></li>
@@ -399,6 +400,6 @@
 
 </main>
 
-<script src="js/site.js?v=20"></script>
+<script src="js/site.js?v=21"></script>
 </body>
 </html>
