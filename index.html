@@ -41,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&amp;family=Noto+Serif+TC:wght@500&amp;text=%E9%98%AE%E9%AD%81%E5%85%83%E3%82%B0%E3%82%A8%E3%83%B3%E3%83%BB%E3%82%B3%E3%82%A4&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=129">
+  <link rel="stylesheet" href="css/site.css?v=133">
   <script>
     // Dark unless the visitor chose light; set before first paint so the page does not flash.
     var t = null; try { t = localStorage.getItem('theme'); } catch (e) {} document.documentElement.dataset.theme = t || 'light';
@@ -95,6 +95,7 @@
   <section class="section" id="news" aria-labelledby="news-h">
     <h2 id="news-h">News</h2>
     <ul class="cv">
+      <li><span class="cv-when">Dec 2026</span><div class="cv-what"><a href="#retr">Paper</a> accepted at the MultiRobust Workshop at AAAI-27.</div></li>
       <li><span class="cv-when">Dec 2026</span><div class="cv-what"><a href="files/quantum-fourier-dip.pdf?v=3">Paper</a> accepted at the QC+AI Workshop at AAAI-27.</div></li>
       <li><span class="cv-when">Oct 2026</span><div class="cv-what">Gave a talk at the <a href="https://buaisociety.com">BU AI Society</a> on temporal asymmetry in end-to-end driving.</div></li>
       <li><span class="cv-when">Jun 2026</span><div class="cv-what">Released the third draft of <a href="notes/engineering-fourier-optics/">Engineering Fourier Optics</a>.</div></li>
@@ -107,6 +108,67 @@
   <section class="section" id="research" aria-labelledby="research-h">
     <h2 id="research-h">Research</h2>
     <ol class="entries">
+
+      <li class="entry" id="retr">
+        <div class="thumb-col">
+          <div class="thumb wide">
+            <img src="img/thumbs/retr-results.webp?v=3" data-gif="img/thumbs/retr-run.webp?v=2" alt="The two test worlds, a robot room and a letter grid, beside timelines of two episodes comparing RETR with timeout with fallback; on hover, two simulated robots side by side, where RETR turns to the open analyzer early and finishes first" width="1200" height="600">
+          </div>
+          <ul class="tags" aria-label="Categories">
+            <li class="tag tag-rl">Multi-Task Reinforcement Learning</li>
+            <li class="tag tag-osd">Robot Planning</li>
+            <li class="tag tag-ltl">Linear Temporal Logic</li>
+          </ul>
+        </div>
+        <div class="entry-body">
+          <h3>Wait or Switch? Multi-Objective Evaluation of Dynamic Replanning in a Frozen Multi-Task Reinforcement Learning Agent</h3>
+          <p class="authors">NK Nguyen, İlker Işık, Zijian Guo, Wenchao Li.</p>
+          <p class="venue">Accepted at the <span class="venue-name">MultiRobust Workshop at AAAI-27</span>, 2026.</p>
+          <p class="entry-links">
+            <a role="link" aria-disabled="true">PDF</a><!-- add the camera-ready PDF here -->
+            <a role="link" aria-disabled="true">Code</a><!-- add the code link here once it is public -->
+            <button type="button" data-reveal="retr-figs" aria-controls="retr-figs">Figures</button>
+            <button type="button" data-reveal="retr-bib" aria-controls="retr-bib">BibTeX</button>
+          </p>
+          <p class="summary">
+            When a subtask goes offline for an unknown time, should a robot wait or switch to an alternative? RETR (robust
+            event-triggered replanning) forecasts outages from past ones and switches only when the expected saving exceeds a
+            threshold that doubles after each switch, which provably bounds switching when outages are bounded. With no
+            retraining, it has the lowest mean completion time of 29 rule settings on all five tasks, but it switches more often
+            than the best tuned baseline on four.
+          </p>
+        </div>
+        <div class="entry-extra figures" id="retr-figs" hidden>
+          <figure>
+            <a href="img/retr/results.webp?v=3"><img src="img/retr/results.webp?v=3" alt="Left: the robot world and the LetterWorld grid, with collection, analyzers, storage and restricted regions. Right: timelines of two courier episodes. In a long outage RETR finishes at step 140 and timeout with fallback at 659; in a short outage RETR finishes at 193 and timeout with fallback at 132" width="2400" height="1200" loading="lazy"></a>
+            <figcaption>Left: the two worlds, with collection (C), analyzers A and B, storage (S) and restricted regions (hatched). Right: two courier episodes. In a long outage of A, RETR switches to B at once and finishes first. In a short outage, waiting is faster: RETR switches to B and back. Light bars: heading to A. Dark bars: heading to B. Stars: subtask completed.</figcaption>
+          </figure>
+          <figure>
+            <a href="img/retr/slowdown.webp?v=2"><img src="img/retr/slowdown.webp?v=2" alt="Slowdown of RETR and the baseline rules against outage length, in five panels by when the outage starts" width="2000" height="456" loading="lazy"></a>
+            <figcaption>Slowdown on the courier task in each outage scenario (lower is better; 1 is as fast as the best baseline setting there). &tau; is the distance between the two analyzers.</figcaption>
+          </figure>
+          <figure>
+            <video src="img/retr/learns.mp4?v=1" poster="img/retr/learns.webp?v=1" width="968" height="544" controls muted loop playsinline preload="none" aria-label="Video of three deliveries: timeout with fallback beside RETR"></video>
+            <figcaption>Three deliveries, with each analyzer going offline in its own rhythm. RETR remembers how long past outages lasted and finishes at step 1,546; timeout with fallback (labeled &ldquo;keep last&rdquo; in the video) finishes at step 3,298.</figcaption>
+          </figure>
+          <figure>
+            <video src="img/retr/no-chase.mp4?v=1" poster="img/retr/no-chase.webp?v=1" width="968" height="544" controls muted loop playsinline preload="none" aria-label="Video of alternating outages: delayed switch beside RETR"></video>
+            <figcaption>The analyzers take turns being offline. Delayed switch (labeled &ldquo;fixed lag&rdquo;), which switches after its target has been offline for 100 steps, goes back and forth and runs out of time at step 2,000. RETR goes to the open one and finishes at step 238.</figcaption>
+          </figure>
+          <figure>
+            <video src="img/retr/short-outage.mp4?v=1" poster="img/retr/short-outage.webp?v=1" width="968" height="544" controls muted loop playsinline preload="none" aria-label="Video of a short outage: timeout with fallback beside RETR"></video>
+            <figcaption>A case where RETR is slower. Analyzer A goes offline briefly just as the robot arrives. Timeout with fallback (labeled &ldquo;keep last&rdquo;) waits and finishes at step 267; RETR leaves, turns back and finishes at step 325.</figcaption>
+          </figure>
+        </div>
+<pre class="entry-extra bibtex" id="retr-bib" hidden>@misc{nguyen2026retr,
+  author = {Nguyen, Nguyen Khoi and I{\c{s}}{\i}k, {\.I}lker and Guo, Zijian and Li, Wenchao},
+  title  = {Wait or Switch? {M}ulti-Objective Evaluation of Dynamic Replanning
+            in a Frozen Multi-Task Reinforcement Learning Agent},
+  year   = {2026},
+  note   = {Accepted at the AAAI-27 Workshop on Multi-Objective and
+            Multi-Task Optimization for Robust AI}
+}</pre>
+      </li>
 
       <li class="entry">
         <div class="thumb-col">
@@ -126,8 +188,8 @@
           <p class="entry-links">
             <a href="files/quantum-fourier-dip.pdf?v=3">PDF</a>
             <a href="files/quantum-fourier-dip-extended.pdf?v=1">Extended</a>
-            <a href="#" aria-disabled="true">arXiv</a><!-- add the arXiv link here once it is posted -->
-            <a href="#" aria-disabled="true">Code</a><!-- add the code link here once it is public -->
+            <a role="link" aria-disabled="true">arXiv</a><!-- add the arXiv link here once it is posted -->
+            <a role="link" aria-disabled="true">Code</a><!-- add the code link here once it is public -->
             <button type="button" data-reveal="qdip-figs" aria-controls="qdip-figs">Figures</button>
             <button type="button" data-reveal="qdip-bib" aria-controls="qdip-bib">BibTeX</button>
           </p>

@@ -13,7 +13,8 @@
   --accent-hover: #004fc7;
   --thumb-bg: #eeeeee;
   --tag-bg: #ededed;
-  --tag-cqed: #d97706;
+  --tag-cqed: #a86400;
+  --tag-ltl: #0070d6;
   --tag-quantum: #9333ea;
   --tag-comp: #16a34a;
   --tag-em: #2563eb;
@@ -52,7 +53,8 @@
   --accent-hover: #7ab7ff;
   --thumb-bg: #222222;
   --tag-bg: #262626;
-  --tag-cqed: #d6aa62;
+  --tag-cqed: #ffb31f;
+  --tag-ltl: #38bdf8;
   --tag-quantum: #a99ae0;
   --tag-comp: #72bf8c;
   --tag-em: #7ea6d8;
@@ -254,6 +256,7 @@ a.plain:hover { color: var(--accent); }
   border: 1px solid var(--c);
 }
 .tag-cqed { --c: var(--tag-cqed); }
+.tag-ltl { --c: var(--tag-ltl); }
 .tag-quantum { --c: var(--tag-quantum); }
 .tag-comp { --c: var(--tag-comp); }
 .tag-control { --c: var(--tag-control); }
@@ -268,6 +271,9 @@ a.plain:hover { color: var(--accent); }
 /* light mode: the tag colors toned down a little toward grey */
 :root:not([data-theme="dark"]) .tag { color: color-mix(in srgb, var(--c) 75%, #707070); border-color: color-mix(in srgb, var(--c) 55%, #c8c8c8); }
 :root[data-theme="dark"] .tag { border-color: color-mix(in srgb, var(--c) 50%, transparent); }
+/* two brighter tags: cavity QED amber (darker text on light, so it stays readable) and LTL blue */
+:root:not([data-theme="dark"]) .tag-cqed { color: var(--c); border-color: #f5a800; }
+:root:not([data-theme="dark"]) .tag-ltl { color: var(--c); border-color: #2b9dff; }
 .thumb video, .thumb img {
   display: block;
   width: 100%;
@@ -454,7 +460,7 @@ a.plain:hover { color: var(--accent); }
 
 .figures figure { margin: 0 0 18px; }
 .figures figure:last-child { margin-bottom: 0; }
-.figures img {
+.figures :is(img, video) {
   display: block;
   width: 100%;
   height: auto;
