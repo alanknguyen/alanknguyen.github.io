@@ -132,7 +132,7 @@
             <button type="button" data-reveal="retr-bib" aria-controls="retr-bib">BibTeX</button>
           </p>
           <p class="summary">
-            When a subtask goes offline for an unknown time, should a robot wait or switch? We propose RETR, which forecasts outages from past ones and switches only when the expected saving exceeds a threshold that doubles after each switch, which provably bounds switching. Against seven tuned baselines (29 settings) on five tasks, it has the lowest mean completion time on every task but switches more on four.
+            When a subtask goes offline for an unknown time, should a robot wait or switch? We propose RETR, a replanning rule that forecasts the expected saving from the outage&rsquo;s age and past outages and switches only when it exceeds a threshold that doubles after each switch. We prove it switches a bounded number of times when outages are bounded, even if its forecasts are wrong. In a frozen multi-task agent, against seven tuned baselines on five tasks, it has the lowest mean completion time on every task but switches more than the best one.
           </p>
         </div>
         <div class="entry-extra figures" id="retr-figs" hidden>
@@ -195,7 +195,7 @@
             <button type="button" data-reveal="qdip-bib" aria-controls="qdip-bib">BibTeX</button>
           </p>
           <p class="summary">
-            We replace deep image prior&rsquo;s random input with a band-limited code from a 4-qubit data re-uploading circuit. Without jitter or output averaging, band limit 2 raises the best quality by 1.40&nbsp;&plusmn;&nbsp;0.13&nbsp;dB, but classical codes with the same power spectrum match it. The band limit lets 400 circuits measure the code on an IBM processor, where it matches the exact code at its best step.
+            Deep image prior denoises an image by fitting an untrained network and stopping early. We replace its random input with a band-limited code from a 4-qubit data re-uploading circuit evaluated at every pixel. Without jitter or averaging, band limit 2 delays the best step tenfold and raises the best quality by 1.40&nbsp;&plusmn;&nbsp;0.13&nbsp;dB, but phase-randomized copies with the same power spectrum match it. The band limit lets 400 circuits measure the code on an IBM processor; without jitter, the hardware code is level with the exact one at its best step.
           </p>
         </div>
         <div class="entry-extra figures" id="qdip-figs" hidden>
@@ -251,7 +251,7 @@
             <button type="button" data-reveal="qsol-bib" aria-controls="qsol-bib">BibTeX</button>
           </p>
           <p class="summary">
-            We simulate the resonant Jaynes–Cummings model (n̄ = 10). At half the revival time, the field becomes a cat-like state (Wigner negativity &delta; = 0.85, purity 0.96) as atom and field nearly disentangle. We compare coherent, thermal, squeezed-vacuum and Fock fields by atomic entropy and logarithmic negativity.
+            We simulate the resonant Jaynes–Cummings model for an excited two-level atom and a cavity field with n̄ = 10, with and without cavity loss. At half the revival time, the coherent field becomes a cat-like state (Wigner negativity &delta; = 0.85, purity 0.96, fidelity 0.78 with a two-component cat) as atom and field nearly disentangle (<i>S</i> &asymp; 0.14 bit). Comparing coherent, thermal, squeezed-vacuum and Fock fields, only the coherent field disentangles, and a cavity decay rate &kappa; = 0.02<i>g</i> already cuts the negativity by more than 80%.
           </p>
         </div>
         <div class="entry-extra figures" id="qsol-figs" hidden>
