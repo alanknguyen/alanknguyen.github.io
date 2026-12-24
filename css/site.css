@@ -355,9 +355,9 @@ a.plain:hover { color: var(--accent); }
 .cv-what b { font-weight: 700; }
 .cv-note { color: var(--text-2); font-size: var(--fs-small); }
 .cv li[hidden] { display: none; }
-/* "Show older" under a shortened list, lined up with the text column */
+/* "Show more" under a shortened list, lined up with the dates */
 .list-more {
-  margin: 4px 0 0 128px;
+  margin: 4px 0 0;
   padding: 0;
   border: 0;
   background: none;
@@ -416,7 +416,6 @@ a.plain:hover { color: var(--accent); }
   .entry { grid-template-columns: 1fr; gap: 12px; }
   .thumb { max-width: 420px; }
   .cv li { grid-template-columns: 100px 1fr; gap: 0 12px; }
-  .list-more { margin-left: 112px; }
 }
 
 @media (max-width: 400px) {

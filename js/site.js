@@ -36,7 +36,7 @@
     document.querySelectorAll('.flip').forEach((el) => el.addEventListener('click', () => el.classList.toggle('flipped')));
   }
 
-  // news: the first few items show; a link under the dates opens the older ones
+  // news: the first few items show; a link under the dates opens the rest
   document.querySelectorAll('ul[data-show]').forEach((list) => {
     const older = [...list.children].slice(Number(list.dataset.show));
     if (!older.length) return;
@@ -47,7 +47,7 @@
     const set = (open) => {
       older.forEach((li) => { li.hidden = !open; });
       btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open ? 'Show less' : `Show older (${older.length})`;
+      btn.textContent = open ? 'Show less' : 'Show more';
     };
     btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
     set(false);
