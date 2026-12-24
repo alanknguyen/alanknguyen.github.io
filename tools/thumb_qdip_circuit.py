@@ -16,9 +16,9 @@ from PIL import Image
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'mathtext.fontset': 'dejavusans'})
 
-INK = '#1f2937'
+INK = '#000000'
 WIRE = '#374151'
-MUTED = '#6b7280'
+MUTED = '#000000'   # was grey; the user asked for black labels
 # (stroke, fill), taken from the inferno and viridis maps of the cavity QED thumbnail beside it
 AMBER = ('#f08c00', '#ffefc2')   # trainable rotations R
 TEAL = ('#1f9e89', '#d3f1ea')    # encoding R_Z(x)
@@ -89,7 +89,7 @@ def draw():
     ax.annotate('', xy=(1700, 437), xytext=(1642, 437),
                 arrowprops=dict(arrowstyle='-|>', color=INDIGO[0], lw=3, mutation_scale=26))
     ax.text(1718, 462, '15 channels', ha='left', va='center', fontsize=26, color=INK)
-    ax.text(1718, 408, r'$c_A(x,y)$', ha='left', va='center', fontsize=27, color=INDIGO[0])
+    ax.text(1718, 408, r'$c_A(x,y)$', ha='left', va='center', fontsize=27, color=INK)
 
     buf = io.BytesIO()
     fig.savefig(buf, format='png', dpi=100, facecolor='white')
