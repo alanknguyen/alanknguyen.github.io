@@ -595,6 +595,24 @@ a.plain:hover { color: var(--accent); }
 .section-links { display: flex; gap: 14px; margin: 6px 0 0; }
 .section-links .materials-btn { margin: 0; }
 .materials-btn.no-arrow::after { content: none; }
+/* expand toggles shown as a triangle only (intro, News, Teaching, Service); the label is in aria-label */
+.tri-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 24px;
+  margin: 4px 0 0 -7px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+.tri-toggle::after { content: "\25BC"; margin: 0; font-size: 15px; line-height: 1; transition: transform 0.15s ease; }
+.tri-toggle[aria-expanded="true"]::after { transform: rotate(180deg); }
+.tri-toggle:hover { color: var(--accent-hover); text-decoration: none; background: var(--tag-bg); }
 .collapse-full[hidden], .collapse-summary[hidden] { display: none; }
 .topic-list { margin: 0; padding-left: 20px; font-size: var(--fs-body); line-height: 1.55; }
 .topic-list li { padding: 3px 0; }

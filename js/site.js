@@ -42,12 +42,14 @@
     if (!older.length) return;
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'list-more';
+    btn.className = 'list-more tri-toggle';
     btn.setAttribute('aria-controls', list.id);
     const set = (open) => {
       older.forEach((li) => { li.hidden = !open; });
       btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open ? 'Show less' : 'Show more';
+      const label = open ? 'Show less' : 'Show more';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
     };
     btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
     set(false);
@@ -59,10 +61,13 @@
     const target = document.getElementById(btn.dataset.reveal);
     if (!target) return;
     const swap = btn.dataset.swap && document.getElementById(btn.dataset.swap);
-    const closedLabel = btn.textContent;   // data-label-open: the label while the block is open
+    const closedLabel = btn.getAttribute('aria-label') || btn.textContent;   // data-label-open: the label while the block is open
     const sync = () => {
       btn.setAttribute('aria-expanded', String(!target.hidden));
-      if (btn.dataset.labelOpen) btn.textContent = target.hidden ? closedLabel : btn.dataset.labelOpen;
+      if (btn.dataset.labelOpen) {
+        const label = target.hidden ? closedLabel : btn.dataset.labelOpen;
+        if (btn.classList.contains('tri-toggle')) { btn.setAttribute('aria-label', label); btn.title = label; } else btn.textContent = label;
+      }
       if (swap) swap.hidden = !target.hidden;
     };
     sync();

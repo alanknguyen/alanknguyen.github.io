@@ -10,7 +10,6 @@
 
 
 .lib-collections .summary { margin: 0 0 10px; color: var(--name); font-size: var(--fs-small); line-height: 1.55; }
-.lib-start::after { content: "\00a0\2192"; }
 
 /* under each card, full width: its notes (one list open on the page at a time) and its more info */
 .lib-panel { grid-column: 1 / -1; margin: 4px 0 0; }

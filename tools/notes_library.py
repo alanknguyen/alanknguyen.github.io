@@ -14,7 +14,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 NOTES = os.path.join(ROOT, 'notes')
-LIB_V = '9'  # library.css and library.js; the site's css and js versions come from notes_pages.VERSIONS
+LIB_V = '10'  # library.css and library.js; the site's css and js versions come from notes_pages.VERSIONS
 DISCLAIMER = ('These are my own notes from courses and reading, written mainly for my own reference. '
               'They&rsquo;re working drafts, so expect gaps and errors.')
 
@@ -115,7 +115,7 @@ def card(c):
           <p class="venue">{e(c['year'])}<span class="sep"> · </span>{len(c['notes'])} notes<span class="sep"> · </span>{c['pages']} pages</p>
           <p class="summary">{c['summary']}</p>
           <p class="entry-links">
-            <a class="lib-start" href="#{a(first)}">Start reading</a>
+            <a class="lib-start" href="#{a(first)}">Read</a>
             <button type="button" class="lib-toggle" data-panel="{a(c['key'])}-notes" aria-controls="{a(c['key'])}-notes" aria-expanded="false">{len(c['notes'])} notes</button>
             <button type="button" class="lib-toggle" data-panel="{a(c['key'])}-info" aria-controls="{a(c['key'])}-info" aria-expanded="false">More info</button>
           </p>

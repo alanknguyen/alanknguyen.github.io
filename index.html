@@ -41,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&amp;family=Noto+Serif+TC:wght@500&amp;text=%E9%98%AE%E9%AD%81%E5%85%83%E3%82%B0%E3%82%A8%E3%83%B3%E3%83%BB%E3%82%B3%E3%82%A4&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=136">
+  <link rel="stylesheet" href="css/site.css?v=138">
   <script>
     // Dark unless the visitor chose light; set before first paint so the page does not flash.
     var t = null; try { t = localStorage.getItem('theme'); } catch (e) {} document.documentElement.dataset.theme = t || 'light';
@@ -104,7 +104,7 @@
         <a href="#" data-mail-user="nknguyen" data-mail-domain="bu.edu" data-mail-subject="Research collaboration">reach out</a>.
       </p>
     </div>
-    <button type="button" class="materials-btn collapse-toggle" data-reveal="bio-full" data-swap="bio-short" aria-controls="bio-full" data-label-open="Show Less">Show More</button>
+    <button type="button" class="materials-btn collapse-toggle tri-toggle" data-reveal="bio-full" data-swap="bio-short" aria-controls="bio-full" aria-label="Show more" data-label-open="Show less"></button>
   </section>
 
   <section class="section" id="news" aria-labelledby="news-h">
@@ -346,7 +346,7 @@
       <li><span class="cv-when">2025</span><div class="cv-what"><a href="notes/dynamic-programming-stochastic-control/1a/">Dynamic Programming and Stochastic Control</a></div></li>
     </ul>
     <p class="section-links">
-      <a class="materials-btn collapse-toggle page-link" href="notes/">Details</a>
+      <a class="materials-btn collapse-toggle page-link" href="notes/">Notes Library</a>
       <a class="materials-btn collapse-toggle no-arrow" href="#" data-mail-user="nknguyen" data-mail-domain="bu.edu" data-mail-subject="Erratum: Notes">Errata</a>
     </p>
   </section>
@@ -380,7 +380,7 @@
         <li><span class="cv-when">Spring 2023</span><div class="cv-what">PY 212: General Physics II<br><span class="cv-note">with <a class="plain" href="https://www.bu.edu/physics/profile/wanzheng-hu/">Prof. Wanzheng Hu</a></span></div></li>
       </ul>
     </div>
-    <button type="button" class="materials-btn collapse-toggle" data-reveal="teaching-full" data-swap="teaching-summary" aria-controls="teaching-full">Details</button>
+    <button type="button" class="materials-btn collapse-toggle tri-toggle" data-reveal="teaching-full" data-swap="teaching-summary" aria-controls="teaching-full" aria-label="Show details" data-label-open="Hide details"></button>
   </section>
 
   <section class="section" id="service" aria-labelledby="service-h">
@@ -396,7 +396,7 @@
       <li><span class="cv-when">2023 – 2025</span><div class="cv-what">Undergraduate Representative, <a href="https://www.bu.edu/photonics/community/student-society/">Boston University Photonics Student Society</a><br><span class="cv-note">BUPSS and Optica (OSA) member; BU undergrad rep to IEEE Photonics and Optica; ran optics talks.</span></div></li>
       <li><span class="cv-when">2022</span><div class="cv-what">Founder and President, <a href="https://www.instagram.com/buchessclub/">Boston University Chess Club</a><br><span class="cv-note">Started BU's student chess club.</span></div></li>
     </ul>
-    <button type="button" class="materials-btn collapse-toggle" data-reveal="service-full" data-swap="service-summary" aria-controls="service-full">Details</button>
+    <button type="button" class="materials-btn collapse-toggle tri-toggle" data-reveal="service-full" data-swap="service-summary" aria-controls="service-full" aria-label="Show details" data-label-open="Hide details"></button>
   </section>
 
   <footer class="footer">
@@ -407,6 +407,6 @@
 
 </main>
 
-<script src="js/site.js?v=23"></script>
+<script src="js/site.js?v=24"></script>
 </body>
 </html>
