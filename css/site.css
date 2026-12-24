@@ -32,11 +32,11 @@
   --font-mono: "Courier New", Courier, monospace;
   --col: 900px;
   /* type scale: every size on the page is one of these */
-  --fs-name: 2rem;          /* 32px */
-  --fs-h2: 1.5rem;          /* 24px */
-  --fs-body: 0.9375rem;     /* 15px */
-  --fs-small: 0.8125rem;    /* 13px */
-  --fs-xs: 0.75rem;         /* 12px */
+  --fs-name: 1.875rem;      /* 30px */
+  --fs-h2: 1.375rem;        /* 22px */
+  --fs-body: 0.875rem;      /* 14px */
+  --fs-small: 0.75rem;      /* 12px */
+  --fs-xs: 0.6875rem;       /* 11px */
   color-scheme: light;
 }
 
@@ -122,7 +122,7 @@ a.plain:hover { color: var(--accent); }
 }
 
 .masthead h1 {
-  margin: 0 0 6px;
+  margin: 0 0 2px;
   color: var(--head);
   font: 400 2rem/1.2 var(--font-text);   /* 32px */
 }
@@ -174,9 +174,9 @@ a.plain:hover { color: var(--accent); }
 }
 
 .email {
-  margin: 0 0 14px;
+  margin: 0 0 8px;
   color: var(--head);
-  font: 400 1.1875rem/1.5 var(--font-mono);   /* 19px */
+  font: 400 1.125rem/1.5 var(--font-mono);   /* 18px */
 }
 
 .links {
@@ -204,22 +204,20 @@ a.plain:hover { color: var(--accent); }
 
 .bio p { margin: 0 0 0.6em; line-height: 1.45; }
 .bio p:last-child { margin-bottom: 0; }
-.bio > div[hidden] { display: none; }
-.bio .collapse-toggle { margin-top: 4px; }
 
 /* Sections */
 
 .section {
-  margin-top: 40px;   /* no divider lines between sections; the space alone separates them */
+  margin-top: 22px;   /* no divider lines between sections; the space alone separates them */
 }
 
 .section h2 {
-  margin: 0 0 18px;
+  margin: 0 0 14px;
   font: 400 var(--fs-h2)/1.3 var(--font-text);
 }
 
 /* the short dated sections: less space under their headings */
-:is(#news, #notes, #experience, #teaching, #service) h2 { margin-bottom: 12px; }
+:is(#news, #notes, #experience, #teaching, #service) h2 { margin-bottom: 10px; }
 
 .placeholder { margin: 0; color: var(--text-2); }
 .section-note { margin: 0 0 10px; color: var(--name); line-height: 1.45; }   /* black; light text in dark mode */
@@ -232,7 +230,7 @@ a.plain:hover { color: var(--accent); }
   display: grid;
   grid-template-columns: 250px 1fr;
   gap: 10px 26px;
-  padding: 22px 0;   /* no divider between entries either; the padding separates them */
+  padding: 18px 0;   /* no divider between entries either; the padding separates them */
 }
 .entry:first-child { padding-top: 4px; }
 
@@ -252,7 +250,7 @@ a.plain:hover { color: var(--accent); }
 .tag {
   padding: 2px 6px;
   border-radius: 4px;
-  font: 400 0.65625rem/1.4 var(--font-text);   /* 10.5px */
+  font: 400 0.625rem/1.4 var(--font-text);   /* 10px */
   color: var(--c);
   background: transparent;
   border: 1px solid var(--c);
@@ -308,7 +306,8 @@ a.plain:hover { color: var(--accent); }
 
 /* Research and books are set tight: title to links read as one block, then one gap before the summary
    and a larger one between entries */
-:is(#research, #books) .entry { padding: 16px 0; }
+:is(#research, #books) .entry { padding: 13px 0; }
+:is(#research, #books) .entry:last-child { padding-bottom: 0; }
 :is(#research, #books) .entry:first-child { padding-top: 4px; }
 :is(#research, #books) .entry-body h3 { margin: 0; line-height: 1.25; }
 .title-tag { color: var(--venue); font-weight: 400; font-style: italic; }   /* a book draft's number after its title, in the venue-name color */
@@ -378,7 +377,7 @@ a.plain:hover { color: var(--accent); }
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 16px;
-  margin-top: 60px;   /* like the sections: space, no line */
+  margin-top: 44px;   /* like the sections: space, no line */
   color: var(--head);
   font: 400 var(--fs-xs)/1.5 var(--font-text);
 }
@@ -601,8 +600,8 @@ a.plain:hover { color: var(--accent); }
   align-items: center;
   justify-content: center;
   width: 30px;
-  height: 24px;
-  margin: 4px 0 0 -7px;
+  height: 18px;
+  margin: 2px 0 -8px -7px;   /* the negative bottom keeps the next section from sitting far below the triangle */
   padding: 0;
   border: 0;
   border-radius: 4px;
@@ -610,7 +609,7 @@ a.plain:hover { color: var(--accent); }
   color: var(--accent);
   cursor: pointer;
 }
-.tri-toggle::after { content: "\25BC"; margin: 0; font-size: 15px; line-height: 1; transition: transform 0.15s ease; }
+.tri-toggle::after { content: "\25BC"; margin: 0; font-size: 14px; line-height: 1; transition: transform 0.15s ease; }
 .tri-toggle[aria-expanded="true"]::after { transform: rotate(180deg); }
 .tri-toggle:hover { color: var(--accent-hover); text-decoration: none; background: var(--tag-bg); }
 .collapse-full[hidden], .collapse-summary[hidden] { display: none; }
