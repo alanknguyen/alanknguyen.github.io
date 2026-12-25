@@ -96,7 +96,7 @@
     <!-- newest first; the six newest show; the triangle by the title opens the rest -->
     <ul class="cv" id="news-list" data-show="6">
       <li><span class="cv-when">Dec 2026</span><div class="cv-what"><a href="#retr">Paper</a> accepted at the MultiRobust Workshop at AAAI-27.</div></li>
-      <li><span class="cv-when">Dec 2026</span><div class="cv-what"><a href="files/quantum-fourier-dip.pdf?v=3">Paper</a> accepted at the QC+AI Workshop at AAAI-27.</div></li>
+      <li><span class="cv-when">Dec 2026</span><div class="cv-what"><a href="files/quantum-fourier-dip.pdf?v=4">Paper</a> accepted at the QC+AI Workshop at AAAI-27.</div></li>
       <li><span class="cv-when">Oct 2026</span><div class="cv-what">Gave a talk at the <a href="https://buaisociety.com">BU AI Society</a> on temporal asymmetry in end-to-end driving.</div></li>
       <li><span class="cv-when">Jun 2026</span><div class="cv-what">Released the third draft of <a href="notes/engineering-fourier-optics/">Engineering Fourier Optics</a>.</div></li>
       <li><span class="cv-when">Mar 2026</span><div class="cv-what">Joined the <a href="https://eshed1.github.io/">H2X Lab</a> as an affiliate researcher.</div></li>
@@ -173,7 +173,7 @@
 
       <li class="entry">
         <div class="thumb-col">
-          <a class="thumb wide" href="files/quantum-fourier-dip.pdf?v=3" tabindex="-1" aria-hidden="true">
+          <a class="thumb wide" href="files/quantum-fourier-dip.pdf?v=4" tabindex="-1" aria-hidden="true">
             <img src="img/thumbs/qdip-circuit.webp?v=5" data-gif="img/thumbs/qdip-denoise.gif?v=1" alt="The four-qubit data re-uploading circuit: trainable rotations and entangling gates around the R_Z(x) and R_Z(y) encoding, repeated L times, then a Z measurement on each qubit; on hover, four photos shown noisy, then denoised with the standard recipe and with the hardware code" width="1200" height="600">
           </a>
           <ul class="tags" aria-label="Categories">
@@ -183,11 +183,11 @@
           </ul>
         </div>
         <div class="entry-body">
-          <h3><a href="files/quantum-fourier-dip.pdf?v=3">Quantum Fourier Inputs for Deep Image Prior: Spectrum-Matched Controls and a Hardware Test</a></h3>
+          <h3><a href="files/quantum-fourier-dip.pdf?v=4">Quantum Fourier Inputs for Deep Image Prior: Spectrum-Matched Controls and a Hardware Test</a></h3>
           <p class="authors">NK Nguyen.</p>
           <p class="venue">Accepted at the <span class="venue-name">QC+AI Workshop at AAAI-27</span>, 2026.</p>
           <p class="entry-links">
-            <a href="files/quantum-fourier-dip.pdf?v=3">PDF</a>
+            <a href="files/quantum-fourier-dip.pdf?v=4">PDF</a>
             <a href="files/quantum-fourier-dip-extended.pdf?v=1">Extended</a>
             <a role="link" aria-disabled="true">arXiv</a><!-- add the arXiv link here once it is posted -->
             <a role="link" aria-disabled="true">Code</a><!-- add the code link here once it is public -->
@@ -200,20 +200,16 @@
         </div>
         <div class="entry-extra figures" id="qdip-figs" hidden>
           <figure>
-            <a href="img/qdip/circuit.webp?v=2"><img src="img/qdip/circuit.webp?v=2" alt="The four-qubit data re-uploading circuit, and the steps from measured circuits to the network input" width="2031" height="1040" loading="lazy"></a>
-            <figcaption>(a) The 4-qubit circuit. The block in the dashed frame repeats L times; the dashed gates are used only in the frame-offset test. (b) How the code is used. On hardware it is measured on a coarse grid and interpolated; in simulation it is computed at every pixel.</figcaption>
+            <a href="img/qdip/psnr.webp?v=3"><img src="img/qdip/psnr.webp?v=3" alt="Mean PSNR against optimization step for seven network inputs, for the network output and the averaged output" width="2272" height="567" loading="lazy"></a>
+            <figcaption>Mean PSNR over 24 simulated runs (blur width <i>s</i>&nbsp;=&nbsp;8, circuit code with band limit <i>r</i>&nbsp;=&nbsp;2), for the network output and the averaged output. Runs peak at different steps, so a mean curve peaks below the mean of the per-run best values.</figcaption>
           </figure>
           <figure>
-            <a href="img/qdip/psnr.webp?v=2"><img src="img/qdip/psnr.webp?v=2" alt="Mean PSNR against optimization step for several network inputs, for the network output and the averaged output" width="1891" height="649" loading="lazy"></a>
-            <figcaption>Mean PSNR over 24 simulated runs (circuit code with band limit 2). Low-frequency inputs, quantum or classical, peak later than plain noise. With jitter and averaging on every input, none is established as better at its best step.</figcaption>
+            <a href="img/qdip/hardware-code.webp?v=3"><img src="img/qdip/hardware-code.webp?v=3" alt="One channel of the circuit code, exact and measured on hardware, the residual, and a plot of out-of-band energy against the assumed band limit" width="2193" height="516" loading="lazy"></a>
+            <figcaption>Left: one channel of the code (&lang;<i>Z</i><sub>0</sub><i>Z</i><sub>2</sub>&rang;), exact and measured on hardware, and the residual (measured minus <i>a</i> times exact). Right: measured energy outside an assumed band limit, relative to the shot-noise prediction.</figcaption>
           </figure>
           <figure>
-            <a href="img/qdip/hardware-code.webp?v=2"><img src="img/qdip/hardware-code.webp?v=2" alt="One channel of the circuit code, exact and measured on hardware, the residual, and a plot of out-of-band energy" width="1850" height="543" loading="lazy"></a>
-            <figcaption>One channel of the code: exact, measured on ibm_kingston, and the residual. Right: energy outside an assumed band limit, relative to the shot-noise prediction. The test does not confirm a band limit of 8, since limits of 5 to 7 give the same result.</figcaption>
-          </figure>
-          <figure>
-            <a href="img/qdip/denoising.webp?v=2"><img src="img/qdip/denoising.webp?v=2" alt="Four photos, each shown clean, noisy, and denoised with the standard recipe and the hardware code at the best and final steps" width="2007" height="1582" loading="lazy"></a>
-            <figcaption>Color denoising with jitter and averaging, one run per image and input. The best step is chosen using the clean image. The standard recipe is ahead at its best step, and the hardware code loses less by step 5,000. The final step comes 3 to 8 times later than the best step for the standard recipe, but 1.2 to 4.1 times later for the hardware code, so the last two columns don&rsquo;t compare like stages.</figcaption>
+            <a href="img/qdip/denoising.webp?v=3"><img src="img/qdip/denoising.webp?v=3" alt="A cat photo shown clean, noisy, and denoised with the standard recipe and the hardware code at the best and final steps" width="2029" height="450" loading="lazy"></a>
+            <figcaption>Averaged output, one run each: the standard recipe and the hardware code, both with jitter, at their best steps (640 and 1,798) and at step 5,000. By the end the hardware code has declined less (across four images, 0.0 to 4.4&nbsp;dB, against 2.3 to 8.0&nbsp;dB).</figcaption>
           </figure>
         </div>
 <pre class="entry-extra bibtex" id="qdip-bib" hidden>@misc{nguyen2026qdip,
