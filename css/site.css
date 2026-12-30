@@ -19,7 +19,7 @@
   --tag-quantum: #9333ea;
   --tag-comp: #16a34a;
   --tag-em: #2563eb;
-  --tag-fa: #0d9488;
+  --tag-fa: #4c1d95;   /* deep violet: same purple family as quantum, darker and bluer so the two stay apart */
   --tag-osd: #2563eb;
   --tag-control: #e11d48;
   --tag-opt: #4f46e5;
@@ -61,7 +61,7 @@
   --tag-quantum: #a99ae0;
   --tag-comp: #72bf8c;
   --tag-em: #7ea6d8;
-  --tag-fa: #5ec4b6;
+  --tag-fa: #c08bff;
   --tag-osd: #8098d8;
   --tag-control: #d98593;
   --tag-opt: #9599db;
