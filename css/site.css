@@ -23,6 +23,7 @@
   --tag-osd: #2563eb;
   --tag-control: #e11d48;
   --tag-opt: #4f46e5;
+  --tag-robust: #4d7c0f;
   --tag-dp: #c026d3;
   --tag-stoch: #0891b2;
   --tag-rl: #ea580c;
@@ -64,6 +65,7 @@
   --tag-osd: #8098d8;
   --tag-control: #d98593;
   --tag-opt: #9599db;
+  --tag-robust: #a3c46c;
   --tag-dp: #c690cf;
   --tag-stoch: #6db6c6;
   --tag-rl: #d99d72;
@@ -264,6 +266,7 @@ a.plain:hover { color: var(--accent); }
 .tag-comp { --c: var(--tag-comp); }
 .tag-control { --c: var(--tag-control); }
 .tag-opt { --c: var(--tag-opt); }
+.tag-robust { --c: var(--tag-robust); }
 .tag-dp { --c: var(--tag-dp); }
 .tag-stoch { --c: var(--tag-stoch); }
 .tag-rl { --c: var(--tag-rl); }
@@ -597,9 +600,14 @@ a.plain:hover { color: var(--accent); }
 /* a row of small links under a section (Notes: Details and Errata) */
 .section-links { display: flex; gap: 14px; margin: 6px 0 0; }
 .section-links .materials-btn { margin: 0; }
-#notes h2 + .section-links { margin: -2px 0 8px; }
+#notes h2 + .section-links { margin: 0 0 10px; }
 #notes .section-links .materials-btn { font-size: var(--fs-body); }   /* same size as the text around it */   /* Writings: the library and errata links sit right under the heading */
 .materials-btn.no-arrow::after { content: none; }
+/* Notes Library: a solid button so it stands out */
+#notes .section-links { align-items: center; }
+.materials-btn.solid-btn { padding: 1px 9px; border-radius: 4px; background: var(--accent); color: #fff; line-height: 1.4; transition: background 0.15s ease; }
+.materials-btn.solid-btn:hover { background: var(--accent-hover); color: #fff; text-decoration: none; }
+:root[data-theme="dark"] .materials-btn.solid-btn, :root[data-theme="dark"] .materials-btn.solid-btn:hover { color: #0b0b0b; }
 /* expand toggles shown as a triangle only (intro, News, Teaching, Service); the label is in aria-label */
 .tri-toggle {
   display: flex;

@@ -17,6 +17,10 @@
       [
         "Optimization",
         "opt"
+      ],
+      [
+        "Robust Systems",
+        "robust"
       ]
     ],
     "course": "BU ENG EC/ME/SE 701, Optimal and Robust Control",
@@ -38,7 +42,8 @@
       "4a": "The Free End Point",
       "4b": "Fixed End Point, Fixed End Time",
       "4c": "Infinite Horizon, Observers and LQG"
-    }
+    },
+    "status": "unfinished"
   },
   {
     "key": "dynamic-programming-stochastic-control",
@@ -99,6 +104,7 @@
       "4d": "The LQG Problem and the Kalman Filter",
       "4e": "Unknown Parameters and Dual Control",
       "4f": "Appendix: Derived Distributions"
-    }
+    },
+    "status": "unfinished"
   }
 ]
