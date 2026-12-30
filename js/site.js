@@ -31,11 +31,6 @@
     updated.textContent = `Updated ${modified.toLocaleString('en-US', { month: 'long', year: 'numeric' })}`;
   }
 
-  // touch screens can't hover, so a tap flips "(Alan)" instead
-  if (!matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.flip').forEach((el) => el.addEventListener('click', () => el.classList.toggle('flipped')));
-  }
-
   // news: the first few items show; a link under the dates opens the rest
   document.querySelectorAll('ul[data-show]').forEach((list) => {
     const older = [...list.children].slice(Number(list.dataset.show));
