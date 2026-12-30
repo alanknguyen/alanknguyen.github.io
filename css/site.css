@@ -597,7 +597,8 @@ a.plain:hover { color: var(--accent); }
 /* a row of small links under a section (Notes: Details and Errata) */
 .section-links { display: flex; gap: 14px; margin: 6px 0 0; }
 .section-links .materials-btn { margin: 0; }
-#notes h2 + .section-links { margin: -4px 0 8px; }   /* Writings: the library and errata links sit right under the heading */
+#notes h2 + .section-links { margin: -2px 0 8px; }
+#notes .section-links .materials-btn { font-size: var(--fs-body); }   /* same size as the text around it */   /* Writings: the library and errata links sit right under the heading */
 .materials-btn.no-arrow::after { content: none; }
 /* expand toggles shown as a triangle only (intro, News, Teaching, Service); the label is in aria-label */
 .tri-toggle {
